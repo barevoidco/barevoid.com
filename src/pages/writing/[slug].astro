@@ -20,7 +20,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Base title={`${post.data.title}: barevoid`} description={post.data.description}>
+<Base
+  title={`${post.data.title}: barevoid`}
+  description={post.data.description}
+  image={`/og/writing/${post.id}.png`}
+  kind="article"
+>
   <Header />
   <div class="frame">
     <main class="page">
