@@ -1,0 +1,49 @@
+---
+import Section from './Section.astro';
+
+const principles = [
+  {
+    term: 'One job each',
+    text: 'A barevoid tool owns one job and stays out of the others. Storage, transport, scheduling and identity belong to the program it runs in.',
+  },
+  {
+    term: 'Nothing hidden',
+    text: 'Every dependency is passed in by the program that uses it. Nothing reaches into your environment, your disk or the network unless you hand it the way in.',
+  },
+  {
+    term: 'Fix the cause',
+    text: 'A failing test points at a defect. We fix the defect and keep the test, rather than retry, wait or skip our way past it.',
+  },
+];
+---
+
+<Section id="principles" title="How we build">
+  <dl>
+    {
+      principles.map((p) => (
+        <div>
+          <dt>{p.term}</dt>
+          <dd>{p.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Section>
+
+<style>
+  dl {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+  }
+
+  dt {
+    font-stretch: var(--wide);
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+  }
+</style>
