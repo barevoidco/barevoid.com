@@ -1,9 +1,8 @@
 ---
-import { EXTENT, frame } from '../lib/grid';
-import { rects } from '../lib/svg';
+import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
 
 interface Props {
-  /** Rendered width and height, in CSS pixels. */
+  /** Rendered height in CSS pixels; the width follows the mark's proportions. */
   size: number;
   /** Accessible name; leave empty when text beside the mark already names it. */
   label?: string;
@@ -13,12 +12,14 @@ const { size, label = '' } = Astro.props;
 ---
 
 <svg
-  viewBox={`0 0 ${EXTENT} ${EXTENT}`}
-  width={size}
+  class="mark"
+  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
   height={size}
-  fill="currentColor"
+  width={(size * WIDTH) / HEIGHT}
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
-  set:html={rects(frame())}
-/>
+>
+  <path fill="currentColor" fill-rule="evenodd" d={BODY} />
+  <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} fill="var(--signal, #ff5a33)" />
+</svg>
