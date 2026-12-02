@@ -106,8 +106,6 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
     border: 1px solid var(--line-strong);
     font-family: var(--mono);
     font-size: 0.82rem;
-    /* A block of Void behind the window: the one solid use of the brand colour. */
-    box-shadow: 14px 14px 0 0 var(--void);
   }
 
   .chrome {
@@ -136,7 +134,8 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
 
   [role='tab'][aria-selected='true'] {
     color: var(--text);
-    box-shadow: inset 0 -2px 0 var(--void-text);
+    /* The teaser belongs to zelk, so it takes zelk's accent, Ion. */
+    box-shadow: inset 0 -2px 0 #2be4d0;
   }
 
   .panel {
@@ -189,7 +188,7 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
   }
 
   .wait {
-    color: var(--amber);
+    color: #f2b33d;
   }
 
   /* zelk's own accent, Ion, for the zelk answer marker. */
@@ -198,7 +197,7 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
   }
 
   .kw {
-    color: var(--void-text);
+    color: #8fb4ff;
   }
 
   .str {

@@ -3,21 +3,18 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Principles from '../components/Principles.astro';
-import Products from '../components/Products.astro';
+import Work from '../components/Work.astro';
 import OpenSource from '../components/OpenSource.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Base
-  title="barevoid: the rest is void"
-  description="barevoid builds developer tools and AI infrastructure from first principles. Small binaries, plain interfaces, nothing you didn't ask for."
->
+<Base title="barevoid: the rest is void" description="barevoid builds developer tools and AI infrastructure from first principles.">
   <Header />
   <div class="frame">
     <main>
       <Hero />
       <Principles />
-      <Products />
+      <Work />
       <OpenSource />
     </main>
     <Footer />
