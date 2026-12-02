@@ -1,40 +1,38 @@
----
-import { EXTENT, frame } from '../lib/grid';
-import { rects } from '../lib/svg';
----
-
-<section id="open-source" class="open" aria-labelledby="open-title">
-  <div class="text">
-    <h2 id="open-title">Built in the open.</h2>
+<section id="open-source" class="closing" aria-label="Open source and contact">
+  <div class="half">
+    <h2>Built in the open.</h2>
     <p>
       Everything barevoid ships is MIT licensed, from the libraries to this website. Read the code, file an
-      issue, or write to us about what you're building.
+      issue, or send a fix.
     </p>
-    <div class="ctas">
-      <a class="button primary" href="https://github.com/barevoidco">github.com/barevoidco</a>
-      <a class="button" href="mailto:contact@barevoid.com">contact@barevoid.com</a>
-    </div>
+    <ul class="links">
+      <li><a href="https://github.com/barevoidco"><span>GitHub</span><code>barevoidco</code></a></li>
+      <li><a href="https://www.npmjs.com/org/barevoid"><span>npm</span><code>@barevoid</code></a></li>
+    </ul>
   </div>
-  <svg class="big-mark" viewBox={`0 0 ${EXTENT} ${EXTENT}`} aria-hidden="true" set:html={rects(frame())} />
+  <div class="half">
+    <h2>Write to us.</h2>
+    <p>Questions, ideas, or something you're building with our tools: we read everything.</p>
+    <a class="email" href="mailto:contact@barevoid.com">contact@barevoid.com</a>
+  </div>
 </section>
 
 <style>
-  .open {
-    position: relative;
-    overflow: hidden;
+  .closing {
     display: grid;
-    align-items: center;
-    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
-    background: var(--void);
-    border-block: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
 
-  .text {
-    position: relative;
+  .half {
     display: grid;
+    align-content: start;
     justify-items: start;
-    gap: 1.25rem;
-    max-width: 36rem;
+    gap: 1.1rem;
+    padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter);
+  }
+
+  .half + .half {
+    border-top: 1px solid var(--line);
   }
 
   h2 {
@@ -42,39 +40,60 @@ import { rects } from '../lib/svg';
   }
 
   p {
-    color: rgb(236 238 241 / 0.82);
-    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 30rem;
   }
 
-  .ctas {
+  .links {
+    display: grid;
+    gap: 0;
+    width: 100%;
+    max-width: 24rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .links li:first-child a {
+    border-top: 1px solid var(--line);
+  }
+
+  .links code {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .links a:hover code {
+    color: var(--text);
+  }
+
+  .email {
     margin-top: 0.5rem;
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
   }
 
-  .ctas .button:not(.primary) {
-    border-color: rgb(236 238 241 / 0.4);
-  }
+  @media (min-width: 52rem) {
+    .closing {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-  .ctas .button:not(.primary):hover {
-    border-color: var(--text);
-  }
-
-  /* The barevoid frame at section scale, cut out of the Void band. */
-  .big-mark {
-    position: absolute;
-    right: -3rem;
-    top: 50%;
-    width: min(26rem, 60vw);
-    transform: translateY(-50%);
-    fill: rgb(8 9 11 / 0.28);
-  }
-
-  @media (max-width: 52rem) {
-    .big-mark {
-      right: -6rem;
-      opacity: 0.6;
+    .half + .half {
+      border-top: 0;
+      border-left: 1px solid var(--line);
     }
   }
 </style>

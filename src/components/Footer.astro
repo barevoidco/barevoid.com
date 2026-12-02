@@ -6,15 +6,16 @@ const year = new Date().getFullYear();
 
 <footer class="footer">
   <div class="brand">
-    <Mark size={16} />
+    <Mark size={18} />
     <span class="wordmark">barevoid</span>
     <span class="tag">The rest is void.</span>
   </div>
   <nav aria-label="Footer">
     <a href="https://github.com/barevoidco">github</a>
+    <a href="https://www.npmjs.com/org/barevoid">npm</a>
     <a href="mailto:contact@barevoid.com">contact@barevoid.com</a>
     <a href="https://github.com/barevoidco/barevoid.com">site source</a>
-    <span>© {year}</span>
+    <span>© {year} barevoid</span>
   </nav>
 </footer>
 
@@ -26,27 +27,23 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 1rem 2rem;
     padding: 2rem var(--gutter) 2.5rem;
-    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-  }
-
-  .brand :global(svg) {
-    color: var(--void-text);
+    gap: 0.5rem;
   }
 
   .wordmark {
-    font-stretch: var(--wide);
-    font-weight: 650;
+    font-size: 1.1rem;
   }
 
   .tag {
     color: var(--dim);
-    margin-left: 0.4rem;
+    margin-left: 0.5rem;
   }
 
   nav {
