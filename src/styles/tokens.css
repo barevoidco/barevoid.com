@@ -1,0 +1,40 @@
+/*
+ * The barevoid identity: Plaster, Ink and Slate on the page, and Void, an
+ * ultramarine after Yves Klein's blue, for the field, the mark and links.
+ * Void is a surface colour; text set on it is always Plaster.
+ */
+:root {
+  --plaster: #eceeec;
+  --ink: #15171b;
+  --slate: #5b6068;
+  --void: #002fa7;
+  --void-text: #002fa7;
+  --rule: #d4d7d5;
+
+  --ground: var(--plaster);
+  --text: var(--ink);
+  --muted: var(--slate);
+  --on-void: var(--plaster);
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  /* Expanded is the display width; normal width is for reading. */
+  --wide: 125%;
+
+  --step-0: 1.125rem;
+  --step-1: 1.5rem;
+  --step-2: 2rem;
+  --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+
+  --measure: 64ch;
+  --gutter: clamp(1rem, 4vw, 3rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0e1014;
+    --text: #e4e6e4;
+    --muted: #9aa0a8;
+    --void-text: #7d95ff;
+    --rule: #262a31;
+  }
+}
