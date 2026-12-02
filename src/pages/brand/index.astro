@@ -1,0 +1,400 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { assets } from '../../lib/assets';
+
+const tiles = (['logo', 'mark'] as const).flatMap((kind) =>
+  (['dark', 'light'] as const).map((background) => ({
+    kind,
+    background,
+    preview: `/brand/barevoid-${kind}-on-${background}.svg`,
+    files: assets.filter((a) => a.kind === kind && a.background === background),
+  })),
+);
+
+const name = [
+  { label: 'In one sentence', text: 'Start with nothing. Build what matters.' },
+  {
+    label: 'In conversation',
+    text: 'barevoid comes from two words, bare and void. Bare is simplicity, and void is the space everything begins in. It’s about building things from the ground up, without unnecessary complexity.',
+  },
+  {
+    label: 'In a professional setting',
+    text: 'barevoid is an approach to software engineering: start from first principles, challenge existing conventions, eliminate unnecessary complexity, and build with purpose.',
+  },
+];
+
+const colours = [
+  { name: 'Ground', hex: '#0B0B0C', use: 'Background', swatch: '#0b0b0c' },
+  { name: 'Text', hex: '#F3F3F0', use: 'Text, the mark on dark', swatch: '#f3f3f0' },
+  { name: 'Muted', hex: '#A3A39D', use: 'Secondary text', swatch: '#a3a39d' },
+  { name: 'Line', hex: '#222226', use: 'Hairlines', swatch: '#222226' },
+  { name: 'Signal', hex: '#FF5A33', use: 'The dot, and only what is live or next', swatch: '#ff5a33' },
+  { name: 'Signal on light', hex: '#FF4A1F', use: 'The dot on light backgrounds', swatch: '#ff4a1f' },
+];
+
+const rules = [
+  'Keep clear space around the mark equal to the width of its counter, the round void in the bowl.',
+  'Keep the mark at least 16 pixels tall, and the logo at least 24.',
+  'Use the files as they are. Don’t redraw, stretch, rotate, outline or add effects to them.',
+  'The dot is always Signal. Don’t recolour it, and don’t use Signal for anything decorative.',
+  'Put the mark on a plain background, not on a busy photo or pattern.',
+  'Set the wordmark only in Hanken Grotesk 600, lowercase.',
+];
+---
+
+<Base
+  title="Brand: barevoid"
+  description="The barevoid name, logo, colours and type, with files to download."
+  image="/og/brand.png"
+>
+  <Header />
+  <div class="frame">
+    <main class="page">
+      <header class="head">
+        <h1>Brand</h1>
+        <p class="lede">
+          How barevoid looks and sounds. Download the files below and use them as they are; if you need
+          something that isn't here, write to <a href="mailto:contact@barevoid.com">contact@barevoid.com</a>.
+        </p>
+      </header>
+
+      <section aria-labelledby="name-title">
+        <h2 id="name-title">The name</h2>
+        <p class="note">
+          Always lowercase and one word: <strong>barevoid</strong>. Not BareVoid, Bare Void or BAREVOID, even
+          at the start of a sentence.
+        </p>
+        <dl class="name">
+          {
+            name.map((n) => (
+              <div>
+                <dt>{n.label}</dt>
+                <dd>{n.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section aria-labelledby="logo-title">
+        <h2 id="logo-title">Logo</h2>
+        <p class="note">
+          The mark is a lowercase b whose bowl holds the void, with one dot inside it. Use the logo, mark and
+          wordmark together, where there's room; use the mark alone where there isn't, such as an avatar or
+          an icon.
+        </p>
+        <div class="tiles">
+          {
+            tiles.map((t) => (
+              <figure class:list={['tile', t.background, t.kind]}>
+                <div class="art">
+                  <img src={t.preview} alt={`barevoid ${t.kind} for ${t.background} backgrounds`} />
+                </div>
+                <figcaption>
+                  <span>
+                    {t.kind === 'logo' ? 'Logo' : 'Mark'}, for {t.background} backgrounds
+                  </span>
+                  <span class="downloads">
+                    {t.files.map((f) => (
+                      <a href={`/brand/${f.file}`} download={f.file}>
+                        {f.format.toUpperCase()}
+                      </a>
+                    ))}
+                  </span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <h3>Using it</h3>
+        <ul class="rules">
+          {rules.map((r) => <li>{r}</li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="colour-title">
+        <h2 id="colour-title">Colour</h2>
+        <p class="note">
+          barevoid is dark, with one colour. Signal is the dot in the mark; anywhere else it marks only what
+          is live or what to do next.
+        </p>
+        <ul class="swatches">
+          {
+            colours.map((c) => (
+              <li>
+                <span class="chip" style={`background:${c.swatch}`} />
+                <span class="cname">{c.name}</span>
+                <code>{c.hex}</code>
+                <span class="use">{c.use}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="type-title">
+        <h2 id="type-title">Type</h2>
+        <div class="type">
+          <div class="specimen">
+            <p class="sample sans">Start with nothing.</p>
+            <p class="meta">
+              <a href="https://fonts.google.com/specimen/Hanken+Grotesk">Hanken Grotesk</a>: the wordmark (600),
+              headings and text
+            </p>
+          </div>
+          <div class="specimen">
+            <p class="sample mono">go test ./...</p>
+            <p class="meta">
+              <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a>: code and small technical labels,
+              with ligatures off
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="voice-title">
+        <h2 id="voice-title">Voice</h2>
+        <p class="note">
+          Plain and specific. Say what something does, not how good it is; prefer the short word; never promise
+          what doesn't exist yet. The line is "The rest is void.": barevoid's tools do their one job and leave
+          the rest to you.
+        </p>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 5.5rem);
+    padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+  }
+
+  .head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 1.8rem + 5vw, 5.5rem);
+    line-height: 0.95;
+  }
+
+  .lede {
+    max-width: 38rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  section {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  h3 {
+    margin-top: 1.5rem;
+    font-size: var(--step-1);
+  }
+
+  .note {
+    max-width: 40rem;
+    color: var(--muted);
+  }
+
+  a {
+    color: var(--text);
+    text-decoration-color: var(--signal);
+    text-underline-offset: 0.18em;
+  }
+
+  .note strong {
+    color: var(--text);
+  }
+
+  .name {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .name div {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background: var(--ground);
+  }
+
+  dt {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--dim);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .tiles {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tile {
+    display: grid;
+    margin: 0;
+    border: 1px solid var(--line);
+  }
+
+  .art {
+    display: grid;
+    place-items: center;
+    min-height: 13rem;
+    padding: 2.5rem;
+  }
+
+  .tile.dark .art {
+    background: #0b0b0c;
+  }
+
+  .tile.light .art {
+    background: #f3f3f0;
+  }
+
+  .tile.logo img {
+    width: min(18rem, 100%);
+    height: auto;
+  }
+
+  .tile.mark img {
+    height: 6rem;
+    width: auto;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .downloads {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+  }
+
+  .rules {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 44rem;
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--muted);
+  }
+
+  .swatches {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .swatches li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 1rem 1.1rem;
+    background: var(--ground);
+  }
+
+  .chip {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line-strong);
+  }
+
+  .cname {
+    font-weight: 600;
+  }
+
+  code {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .use {
+    grid-column: 2 / -1;
+    font-size: 0.9rem;
+    color: var(--dim);
+  }
+
+  .type {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .specimen {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: var(--ground);
+  }
+
+  .sample {
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .sans {
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    letter-spacing: -0.02em;
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 52rem) {
+    .tiles,
+    .type {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

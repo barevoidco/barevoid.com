@@ -1,7 +1,6 @@
-import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import { hankenGrotesk } from './fonts';
 import { BODY, DOT, HEIGHT, WIDTH } from './mark';
 
 /** Size of a social preview image, the one Open Graph and X both expect. */
@@ -28,24 +27,6 @@ type Children = NonNullable<Node['props']['children']>;
 
 function el(type: string, style: Record<string, string | number>, children?: Children, extra: Record<string, unknown> = {}): Node {
   return { type, props: children === undefined ? { style, ...extra } : { style, children, ...extra } };
-}
-
-const require = createRequire(import.meta.url);
-const fontFile = (weight: 400 | 600) =>
-  require.resolve(`@fontsource/hanken-grotesk/files/hanken-grotesk-latin-${weight}-normal.woff`);
-
-let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 600; style: 'normal' }[]> | undefined;
-
-function loadFonts() {
-  fonts ??= Promise.all(
-    ([400, 600] as const).map(async (weight) => ({
-      name: 'Hanken Grotesk',
-      data: await readFile(fontFile(weight)),
-      weight,
-      style: 'normal' as const,
-    })),
-  );
-  return fonts;
 }
 
 function markUri(): string {
@@ -130,7 +111,7 @@ export async function renderOg(content: OgCard): Promise<Uint8Array<ArrayBuffer>
   const svg = await satori(card(content) as Parameters<typeof satori>[0], {
     width: OG_WIDTH,
     height: OG_HEIGHT,
-    fonts: await loadFonts(),
+    fonts: await hankenGrotesk(),
   });
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng();
   // Copy into a plain ArrayBuffer-backed array, which is what a Response body accepts.

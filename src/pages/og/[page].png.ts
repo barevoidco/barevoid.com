@@ -5,6 +5,7 @@ import { renderOg, type OgCard } from '../../lib/og';
 const cards: Record<string, OgCard> = {
   home: { kicker: 'Start with nothing. Build what matters.', lines: ['The rest', 'is void'] },
   writing: { kicker: 'barevoid', lines: ['Writing'] },
+  brand: { kicker: 'barevoid', lines: ['Brand'] },
 };
 
 export const getStaticPaths = (() => Object.keys(cards).map((page) => ({ params: { page } }))) satisfies GetStaticPaths;
