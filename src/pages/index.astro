@@ -4,17 +4,22 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Principles from '../components/Principles.astro';
 import Products from '../components/Products.astro';
-import Contact from '../components/Contact.astro';
+import OpenSource from '../components/OpenSource.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Base title="barevoid" description="barevoid makes small, open-source software that does one job.">
+<Base
+  title="barevoid: the rest is void"
+  description="barevoid builds developer tools and AI infrastructure from first principles. Small binaries, plain interfaces, nothing you didn't ask for."
+>
   <Header />
-  <main>
-    <Hero />
-    <Principles />
-    <Products />
-    <Contact />
-  </main>
-  <Footer />
+  <div class="frame">
+    <main>
+      <Hero />
+      <Principles />
+      <Products />
+      <OpenSource />
+    </main>
+    <Footer />
+  </div>
 </Base>
