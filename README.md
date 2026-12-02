@@ -1,7 +1,7 @@
 # barevoid.com
 
-The website of barevoid, maker of [zelk](https://github.com/barevoidco) and the
-software that follows it. A static [Astro](https://astro.build) site in strict
+The website of barevoid, an independent maker of developer tools and AI
+infrastructure. A static [Astro](https://astro.build) site in strict
 TypeScript.
 
 ## Development
@@ -20,49 +20,42 @@ npm run preview   # serve dist/
 
 ## Identity
 
-barevoid's identity is empty space. Its products each keep their own look;
-what they share is the grid their marks are drawn on.
+barevoid is the maker; its products each have a site and an identity of their
+own. barevoid.com is about the company, and lists products as an index that
+links out.
 
-**Mark.** Every barevoid mark sits on a 5×5 grid of square cells with a gap of
-one seventh of a cell. A product mark fills some of the cells (zelk's draws a
-Z, its last cell lit). The barevoid mark is the grid's 16 edge cells around an
-empty middle. `frame()` in [`src/lib/grid.ts`](src/lib/grid.ts) is the one
-definition; the header mark, the favicon and the large mark in the open
-source band all come from it.
+**Mark.** A lowercase b whose bowl holds the void, a round counter, with one
+dot at its centre. The dot is the only colour in the brand. The geometry is a
+few constants in [`src/lib/mark.ts`](src/lib/mark.ts), with tests that keep
+the dot centred and the bowl wall even; the header mark, the hero, the 404
+page and the favicon are all drawn from it. Never redraw the mark by hand.
 
-**Page.** The page is the void: near-black surfaces inside one frame of
-hairlines, the way the mark's cells sit in the gaps between them. Sections are
-split by hairlines, not cards or shadows. Products keep their own colours on
-the page (zelk's mark in Bone and Ion).
+**Colour.** Dark only.
 
-**Colour.**
+| Name   | Hex       | Use                                              |
+| ------ | --------- | ------------------------------------------------ |
+| Ground | `#0B0B0C` | page background                                  |
+| Panel  | `#111113` | the zelk teaser                                  |
+| Line   | `#222226` | hairlines between sections and cells             |
+| Ghost  | `#18181B` | the mark at hero scale, receding into the ground |
+| Text   | `#F3F3F0` | text, the mark, primary buttons                  |
+| Muted  | `#A3A39D` | secondary text                                   |
+| Signal | `#FF5A33` | the dot; status, focus and the email underline   |
 
-| Name          | Hex       | Use                                         |
-| ------------- | --------- | ------------------------------------------- |
-| Ground        | `#08090B` | page background                             |
-| Panel         | `#0E1013` | cards and the terminal                      |
-| Line          | `#1F232A` | hairlines                                   |
-| Text          | `#ECEEF1` | text                                        |
-| Muted         | `#959CA6` | secondary text                              |
-| Void          | `#002FA7` | large brand surfaces: the open source band, the block behind the terminal |
-| Void on dark  | `#6C86FF` | the mark, links, focus, selected tabs       |
-| Bone          | `#ECEEEC` | primary buttons                             |
-| Amber         | `#F2B33D` | pre-release status                          |
+Signal is the one colour: it marks what is live, focused or the next step,
+never decoration. Products keep their own colours on the page (zelk's mark and
+teaser use zelk's Bone and Ion) and barevoid never borrows them. The tokens
+live in [`src/styles/tokens.css`](src/styles/tokens.css).
 
-Void is an ultramarine after Yves Klein's blue and his 1958 exhibition *Le
-Vide*. It is the one brand colour; use it where the brand speaks or where
-something can be acted on, never as decoration. The tokens live in
-[`src/styles/tokens.css`](src/styles/tokens.css).
-
-**Type.** [Archivo](https://github.com/Omnibus-Type/Archivo) for everything
-read, set tight in headings; its expanded width (125%) is kept for the
-wordmark. [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code,
-commands and specs. The wordmark is always lowercase: `barevoid`.
+**Type.** [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) for
+everything read; the wordmark is Hanken Grotesk 600, always lowercase:
+`barevoid`. [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code and
+small technical labels, with ligatures off.
 
 **Voice.** Plain and specific. "The rest is void." is the line: barevoid's
 tools do their one job and leave the rest to you.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Archivo and JetBrains Mono are under the SIL Open
-Font License 1.1.
+MIT, see [LICENSE](LICENSE). Hanken Grotesk and JetBrains Mono are under the SIL
+Open Font License 1.1.
