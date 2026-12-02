@@ -50,9 +50,17 @@ draft: true   # optional: shown by npm run dev, left out of the build
 The post appears on `/writing/`, among the latest three on the home page, in
 the feed and the sitemap, with its own preview image.
 
-## Deploying
+## CI and deploying
 
-The site deploys to Cloudflare Pages from this repository:
+Every push and pull request runs [CI](.github/workflows/ci.yml) on
+GitHub-hosted runners: the type check, the tests, the build and an audit of
+production dependencies. Dependabot proposes dependency and Action updates
+weekly.
+
+Cloudflare Pages builds and deploys `main` on its own, from its Git
+integration, and builds a preview for each pull request. Its build command
+runs the same type check and tests, so a commit that fails them is never
+deployed.
 
 | Setting          | Value           |
 | ---------------- | --------------- |
@@ -106,6 +114,10 @@ small technical labels, with ligatures off.
 
 **Voice.** Plain and specific. "The rest is void." is the line: barevoid's
 tools do their one job and leave the rest to you.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a problem privately.
 
 ## License
 
