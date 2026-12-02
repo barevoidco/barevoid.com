@@ -27,28 +27,42 @@ what they share is the grid their marks are drawn on.
 one seventh of a cell. A product mark fills some of the cells (zelk's draws a
 Z, its last cell lit). The barevoid mark is the grid's 16 edge cells around an
 empty middle. `frame()` in [`src/lib/grid.ts`](src/lib/grid.ts) is the one
-definition; the page mark, the favicon and the hero all come from it. The
-hero is the mark at page scale, with the statement in the empty middle.
+definition; the header mark, the favicon and the large mark in the open
+source band all come from it.
+
+**Page.** The page is the void: near-black surfaces inside one frame of
+hairlines, the way the mark's cells sit in the gaps between them. Sections are
+split by hairlines, not cards or shadows. Products keep their own colours on
+the page (zelk's mark in Bone and Ion).
 
 **Colour.**
 
-| Name    | Hex       | Use                                        |
-| ------- | --------- | ------------------------------------------ |
-| Plaster | `#ECEEEC` | page background                            |
-| Ink     | `#15171B` | text                                       |
-| Slate   | `#5B6068` | secondary text                             |
-| Void    | `#002FA7` | the mark, the hero's cells, links on light |
+| Name          | Hex       | Use                                         |
+| ------------- | --------- | ------------------------------------------- |
+| Ground        | `#08090B` | page background                             |
+| Panel         | `#0E1013` | cards and the terminal                      |
+| Line          | `#1F232A` | hairlines                                   |
+| Text          | `#ECEEF1` | text                                        |
+| Muted         | `#959CA6` | secondary text                              |
+| Void          | `#002FA7` | large brand surfaces: the open source band, the block behind the terminal |
+| Void on dark  | `#6C86FF` | the mark, links, focus, selected tabs       |
+| Bone          | `#ECEEEC` | primary buttons                             |
+| Amber         | `#F2B33D` | pre-release status                          |
 
 Void is an ultramarine after Yves Klein's blue and his 1958 exhibition *Le
-Vide*. In dark mode the background is `#0E1014`, text `#E4E6E4`, secondary
-text `#9AA0A8`, and links and small marks use the lighter `#7D95FF`; large
-Void surfaces stay `#002FA7`. The tokens live in
+Vide*. It is the one brand colour; use it where the brand speaks or where
+something can be acted on, never as decoration. The tokens live in
 [`src/styles/tokens.css`](src/styles/tokens.css).
 
-**Type.** One family, [Archivo](https://github.com/Omnibus-Type/Archivo), in
-two widths: expanded (125%) for the wordmark and headings, normal for reading.
-The wordmark is always lowercase: `barevoid`.
+**Type.** [Archivo](https://github.com/Omnibus-Type/Archivo) for everything
+read, set tight in headings; its expanded width (125%) is kept for the
+wordmark. [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code,
+commands and specs. The wordmark is always lowercase: `barevoid`.
+
+**Voice.** Plain and specific. "The rest is void." is the line: barevoid's
+tools do their one job and leave the rest to you.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Archivo is under the SIL Open Font License 1.1.
+MIT, see [LICENSE](LICENSE). Archivo and JetBrains Mono are under the SIL Open
+Font License 1.1.
