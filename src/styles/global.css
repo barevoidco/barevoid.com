@@ -1,4 +1,4 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/hanken-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 @import './tokens.css';
 
@@ -21,6 +21,7 @@ body {
   font-family: var(--font);
   font-size: var(--step-0);
   line-height: 1.6;
+  font-weight: 420;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,9 +30,9 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 650;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -53,7 +54,7 @@ pre {
 }
 
 :focus-visible {
-  outline: 2px solid var(--void-text);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
 }
 
@@ -62,6 +63,11 @@ pre {
   max-width: var(--page);
   margin: 0 auto;
   border-inline: 1px solid var(--line);
+}
+
+.wordmark {
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 .button {
@@ -83,9 +89,9 @@ pre {
 }
 
 .button.primary {
-  background: var(--bone);
-  border-color: var(--bone);
-  color: var(--on-bone);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-text);
 }
 
 .button.primary:hover {
@@ -105,8 +111,8 @@ pre {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 0 3px rgb(242 179 61 / 0.15);
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgb(255 90 51 / 0.16);
 }
 
 .visually-hidden {

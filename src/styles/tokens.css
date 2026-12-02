@@ -1,39 +1,33 @@
 /*
- * The barevoid identity. The page is the void: near-black surfaces separated
- * by hairlines, like the gaps between the cells of the mark. Void, an
- * ultramarine after Yves Klein's blue, is the one brand colour; it marks the
- * brand and what can be acted on. Products bring their own colours.
+ * The barevoid identity: ink on a near-black ground, split by hairlines, with
+ * one colour. Signal is the dot in the mark's counter, and it appears only
+ * where something is alive or can be acted on. Products bring their own
+ * colours; barevoid never borrows them.
  */
 :root {
   color-scheme: dark;
 
-  --ground: #08090b;
-  --panel: #0e1013;
-  --panel-raised: #14171b;
-  --line: #1f232a;
-  --line-strong: #2c313a;
+  --ground: #0b0b0c;
+  --panel: #111113;
+  --panel-raised: #17171a;
+  --line: #222226;
+  --line-strong: #2f2f34;
+  --ghost: #18181b;
 
-  --text: #eceef1;
-  --muted: #959ca6;
-  --dim: #636a74;
+  --text: #f3f3f0;
+  --muted: #a3a39d;
+  --dim: #6e6e69;
 
-  /* Void as a surface, and Void lifted for text, marks and focus on dark. */
-  --void: #002fa7;
-  --void-text: #6c86ff;
+  --signal: #ff5a33;
+  --on-text: #0b0b0c;
 
-  --bone: #eceeec;
-  --on-bone: #08090b;
-  --amber: #f2b33d;
-
-  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
-  --wide: 125%;
 
-  --step--1: 0.875rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --step-3: clamp(3rem, 1.8rem + 5.2vw, 5.75rem);
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --step-3: clamp(3.25rem, 1.8rem + 6vw, 6.5rem);
 
   --page: 76rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
