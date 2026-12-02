@@ -25,10 +25,6 @@ import Mark from '../components/Mark.astro';
     padding: clamp(4rem, 14vh, 9rem) var(--gutter);
   }
 
-  .missing :global(svg) {
-    color: var(--void-text);
-  }
-
   h1 {
     font-size: var(--step-3);
     line-height: 0.95;
@@ -39,6 +35,7 @@ import Mark from '../components/Mark.astro';
   }
 
   p a {
-    color: var(--void-text);
+    color: var(--text);
+    text-decoration-color: var(--signal);
   }
 </style>
