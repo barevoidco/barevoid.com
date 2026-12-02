@@ -47,6 +47,11 @@ never decoration. Products keep their own colours on the page (zelk's mark and
 teaser use zelk's Bone and Ion) and barevoid never borrows them. The tokens
 live in [`src/styles/tokens.css`](src/styles/tokens.css).
 
+**Texture.** The ground carries a fine grain. The hero carries a field of
+dots, the mark's dot repeated as a texture, fading out before it reaches the
+headline; on a desktop, the dots near the pointer light up in Signal. Both
+are static for readers who prefer reduced motion.
+
 **Type.** [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) for
 everything read; the wordmark is Hanken Grotesk 600, always lowercase:
 `barevoid`. [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code and
