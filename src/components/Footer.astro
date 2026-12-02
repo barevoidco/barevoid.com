@@ -18,6 +18,7 @@ const year = new Date().getFullYear();
     <a href="https://github.com/barevoidco/barevoid.com">site source</a>
     <span>© {year} barevoid</span>
   </nav>
+  <p class="privacy">This site sets no cookies and tracks nothing.</p>
 </footer>
 
 <style>
@@ -63,5 +64,11 @@ const year = new Date().getFullYear();
 
   nav a:hover {
     color: var(--text);
+  }
+
+  .privacy {
+    flex-basis: 100%;
+    font-size: 0.8rem;
+    color: var(--dim);
   }
 </style>
