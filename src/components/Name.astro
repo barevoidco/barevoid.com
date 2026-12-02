@@ -1,0 +1,77 @@
+---
+const words = [
+  { word: 'bare', meaning: 'Simplicity. Nothing you didn’t ask for.' },
+  { word: 'void', meaning: 'The space everything begins in.' },
+];
+---
+
+<section id="name" class="name" aria-labelledby="name-title">
+  <h2 id="name-title">Start with nothing.<br />Build what matters.</h2>
+  <dl class="words">
+    {
+      words.map((w) => (
+        <div class="entry">
+          <dt>{w.word}</dt>
+          <dd>{w.meaning}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="close">
+    barevoid is two words put together. It is about building things from the ground up, without
+    unnecessary complexity.
+  </p>
+</section>
+
+<style>
+  .name {
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  .words {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .entry {
+    display: grid;
+    gap: 0.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--ground);
+  }
+
+  dt {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .close {
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  @media (min-width: 44rem) {
+    .words {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
