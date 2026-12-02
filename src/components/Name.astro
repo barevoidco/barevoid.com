@@ -37,17 +37,17 @@ const words = [
 
   .words {
     display: grid;
-    gap: 1px;
     margin: 0;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
 
   .entry {
     display: grid;
     gap: 0.5rem;
     padding: clamp(1.5rem, 3vw, 2.25rem);
-    background: var(--ground);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   dt {

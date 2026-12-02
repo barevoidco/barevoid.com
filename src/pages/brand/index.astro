@@ -223,17 +223,17 @@ const rules = [
 
   .name {
     display: grid;
-    gap: 1px;
     margin: 0;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
 
   .name div {
     display: grid;
     gap: 0.5rem;
     padding: 1.5rem;
-    background: var(--ground);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   dt {
@@ -312,12 +312,11 @@ const rules = [
 
   .swatches {
     display: grid;
-    gap: 1px;
     margin: 0;
     padding: 0;
     list-style: none;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
 
   .swatches li {
@@ -326,7 +325,8 @@ const rules = [
     align-items: center;
     gap: 0.25rem 1rem;
     padding: 1rem 1.1rem;
-    background: var(--ground);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   .chip {
@@ -353,16 +353,16 @@ const rules = [
 
   .type {
     display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
 
   .specimen {
     display: grid;
     gap: 0.75rem;
     padding: 1.75rem;
-    background: var(--ground);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   .sample {
