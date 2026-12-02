@@ -1,10 +1,8 @@
----
-import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
----
-
 <section class="hero" aria-labelledby="hero-title">
-  <div class="copy">
-    <h1 id="hero-title">The rest<br />is void.</h1>
+  <h1 id="hero-title">
+    The rest <br />is void<span class="stop" aria-hidden="true"></span><span class="visually-hidden">.</span>
+  </h1>
+  <div class="foot">
     <p class="lede">
       barevoid is an independent maker of developer tools and AI infrastructure. We build small, plain
       software that does one job well, and leave the rest to you.
@@ -14,64 +12,33 @@ import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
       <a class="button" href="mailto:contact@barevoid.com">Get in touch</a>
     </div>
   </div>
-  <!-- The mark at page scale: the b recedes into the ground and only the dot keeps its colour. -->
-  <svg class="giant" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
-    <path fill-rule="evenodd" d={BODY} />
-    <circle class="dot" cx={DOT.cx} cy={DOT.cy} r={DOT.r} />
-  </svg>
 </section>
 
 <style>
   .hero {
-    position: relative;
     display: grid;
-    gap: 3rem;
-    align-items: center;
-    padding: clamp(4rem, 11vw, 8.5rem) var(--gutter) clamp(4rem, 10vw, 8rem);
-    overflow: hidden;
-  }
-
-  .copy {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    justify-items: start;
-    gap: 1.75rem;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(4.5rem, 12vw, 9rem) var(--gutter) clamp(4rem, 9vw, 7rem);
   }
 
   h1 {
-    font-size: var(--step-3);
-    line-height: 0.92;
+    font-size: clamp(3.75rem, 1.5rem + 9.5vw, 10rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
   }
 
-  .lede {
-    max-width: 31rem;
-    font-size: 1.2rem;
-    color: var(--muted);
-  }
-
-  .ctas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.25rem;
-  }
-
-  .giant {
-    justify-self: end;
-    width: min(22rem, 52vw);
-    height: auto;
-  }
-
-  .giant path {
-    fill: var(--ghost);
-  }
-
-  .dot {
-    fill: var(--signal);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: land 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s backwards;
+  /*
+   * The full stop is the dot from the mark: the brand's one colour ends the
+   * brand's line. It sits on the baseline like a period and lands once on load.
+   */
+  .stop {
+    display: inline-block;
+    width: 0.17em;
+    height: 0.17em;
+    margin-left: 0.04em;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: land 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s backwards;
   }
 
   @keyframes land {
@@ -80,14 +47,28 @@ import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
     }
   }
 
-  @media (min-width: 60rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    }
+  .foot {
+    display: grid;
+    gap: 1.75rem;
+    align-items: end;
+  }
 
-    .giant {
-      width: min(26rem, 100%);
-      margin-block: -2rem;
+  .lede {
+    max-width: 32rem;
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 52rem) {
+    .foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3rem;
     }
   }
 </style>
