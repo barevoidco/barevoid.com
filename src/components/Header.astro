@@ -1,0 +1,58 @@
+---
+import Mark from './Mark.astro';
+---
+
+<header class="bar">
+  <a class="brand" href="/">
+    <Mark size={22} />
+    <span class="wordmark">barevoid</span>
+  </a>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/barevoidco">GitHub</a>
+    <a href="mailto:contact@barevoid.com">Email</a>
+  </nav>
+</header>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem var(--gutter);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand :global(svg) {
+    color: var(--void-text);
+  }
+
+  .wordmark {
+    font-stretch: var(--wide);
+    font-weight: 640;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 1rem;
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--void-text);
+  }
+</style>
