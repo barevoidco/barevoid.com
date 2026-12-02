@@ -1,0 +1,36 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="section" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    gap: 1.25rem 3rem;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) 0;
+  }
+
+  h2 {
+    font-size: var(--step-1);
+  }
+
+  .body {
+    max-width: var(--measure);
+  }
+
+  /* On wide screens the heading takes the left column, in line with the frame's edge cells. */
+  @media (min-width: 60rem) {
+    .section {
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+    }
+  }
+</style>
