@@ -1,0 +1,219 @@
+---
+import { products } from '../data/products';
+
+const zelk = products.find((p) => p.name === 'zelk');
+if (!zelk) throw new Error('the hero shows zelk, but no product is named zelk');
+const goImport = `${zelk.module}/core`;
+const goCode = `import zelk "${goImport}"
+
+res, err := zelk.Run(ctx, "fix the failing test in ./pkg/foo")
+if err != nil {
+	return err
+}
+fmt.Println(res.Outcome, res.Text)`;
+---
+
+<!--
+  A zelk session in the terminal UI, after the recorded demo in the zelk
+  repository, and the same task through the Go library.
+-->
+<div class="terminal" data-tabs>
+  <div class="chrome">
+    <div class="tabs" role="tablist" aria-label="Ways to run zelk">
+      <button type="button" role="tab" id="tab-terminal" aria-controls="panel-terminal" aria-selected="true">terminal</button>
+      <button type="button" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" tabindex="-1">library</button>
+    </div>
+    <button type="button" class="copy" data-copy-button>copy</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-terminal" aria-labelledby="tab-terminal" data-copy="zelk" tabindex="0">
+    <pre class="session"><span class="line" style="--n:0"><span class="prompt">$</span> zelk</span>
+<span class="line ask" style="--n:1"><span class="dim">›</span> TestCount fails. Find out why and fix Count.</span>
+<span class="line" style="--n:2"><span class="ok">✓</span> read    <span class="path">count.go</span></span>
+<span class="line" style="--n:3"><span class="ok">✓</span> edit    <span class="path">count.go</span>  <span class="add">+2</span> <span class="del">-2</span></span>
+<span class="line" style="--n:4">          <span class="del">-   return len(strings.Split(s, " "))</span></span>
+<span class="line" style="--n:5">          <span class="add">+   return len(strings.Fields(s))</span></span>
+<span class="line" style="--n:6"><span class="wait">▲</span> bash    go test ./...  <span class="dim">waiting for you</span></span>
+<span class="line" style="--n:7"><span class="ok">✓</span> bash    go test ./...  <span class="ok">ok</span></span>
+<span class="line answer" style="--n:8"><span class="head">●</span> Count split on single spaces, so empty strings,
+  repeated spaces and tabs were miscounted. It now
+  uses strings.Fields, and go test passes.</span></pre>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-library" aria-labelledby="tab-library" data-copy={goCode} tabindex="0" hidden>
+    <pre class="code"><span class="kw">import</span> zelk <span class="str">"{goImport}"</span>
+
+res, err := zelk.<span class="fn">Run</span>(ctx, <span class="str">"fix the failing test in ./pkg/foo"</span>)
+<span class="kw">if</span> err != <span class="kw">nil</span> {'{'}
+	<span class="kw">return</span> err
+{'}'}
+fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
+
+<span class="dim">// zelk owns the loop. Storage, isolation and
+// transport stay with your program.</span></pre>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panelOf = (tab: HTMLButtonElement) => document.getElementById(tab.getAttribute('aria-controls') ?? '');
+
+    const select = (next: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const on = tab === next;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        const panel = panelOf(tab);
+        if (panel) panel.hidden = !on;
+      }
+    };
+
+    for (const [i, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        if (!next) return;
+        select(next);
+        next.focus();
+      });
+    }
+
+    const copy = root.querySelector<HTMLButtonElement>('[data-copy-button]');
+    copy?.addEventListener('click', async () => {
+      const open = root.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])');
+      const text = open?.dataset['copy'];
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'copied';
+      } catch {
+        // Clipboard access can be refused (no permission, insecure context);
+        // say so on the button rather than pretend it worked.
+        copy.textContent = 'copy failed';
+      }
+      setTimeout(() => (copy.textContent = 'copy'), 1600);
+    });
+  }
+</script>
+
+<style>
+  .terminal {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    /* A block of Void behind the window: the one solid use of the brand colour. */
+    box-shadow: 14px 14px 0 0 var(--void);
+  }
+
+  .chrome {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tabs {
+    display: flex;
+  }
+
+  button {
+    font: inherit;
+    color: var(--dim);
+    background: none;
+    border: 0;
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--text);
+  }
+
+  [role='tab'][aria-selected='true'] {
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--void-text);
+  }
+
+  .panel {
+    overflow-x: auto;
+  }
+
+  pre {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    line-height: 1.75;
+    tab-size: 4;
+    color: var(--text);
+  }
+
+  .line {
+    animation: type 0.3s ease-out backwards;
+    animation-delay: calc(300ms + var(--n) * 260ms);
+  }
+
+  .ask {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .answer {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .prompt,
+  .dim {
+    color: var(--dim);
+  }
+
+  .path {
+    color: var(--muted);
+  }
+
+  .ok {
+    color: #5fd38d;
+  }
+
+  .add {
+    color: #5fd38d;
+  }
+
+  .del {
+    color: #f07a7a;
+  }
+
+  .wait {
+    color: var(--amber);
+  }
+
+  /* zelk's own accent, Ion, for the zelk answer marker. */
+  .head {
+    color: #2be4d0;
+  }
+
+  .kw {
+    color: var(--void-text);
+  }
+
+  .str {
+    color: #e6c07b;
+  }
+
+  .fn {
+    color: #eceef1;
+    font-weight: 600;
+  }
+
+  @keyframes type {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+  }
+</style>

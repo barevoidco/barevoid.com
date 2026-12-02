@@ -1,82 +1,77 @@
 ---
-import { frame } from '../lib/grid';
-
-const cells = frame();
+import Terminal from './Terminal.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  {
-    cells.map((cell, i) => (
-      <span
-        class="cell"
-        aria-hidden="true"
-        style={`grid-area: ${cell.row + 1} / ${cell.col + 1}; --i: ${i}`}
-      />
-    ))
-  }
-  <div class="void">
-    <h1 id="hero-title">Software with nothing extra in it.</h1>
-    <p>
-      barevoid makes small, open-source tools. Each does one job and leaves everything else to the
-      program it runs in.
+  <div class="copy">
+    <a class="badge" href="#zelk"><span class="status">zelk is in pre-release</span></a>
+    <h1 id="hero-title">The rest<br />is void.</h1>
+    <p class="lede">
+      barevoid builds developer tools and AI infrastructure from first principles. Small binaries, plain
+      interfaces, nothing you didn't ask for.
     </p>
+    <div class="ctas">
+      <a class="button primary" href="#zelk">Explore zelk</a>
+      <a class="button" href="#principles">How we build</a>
+    </div>
+  </div>
+  <div class="demo">
+    <Terminal />
   </div>
 </section>
 
 <style>
-  /*
-   * The hero is the barevoid mark at page scale: Void cells around an empty
-   * middle. The edge cells keep a fixed thickness and the middle takes the
-   * rest, so the frame stays a frame on a phone and the text always fits.
-   */
   .hero {
-    --edge: clamp(2.25rem, 8vw, 6.5rem);
-    --seam: clamp(4px, 0.7vw, 10px);
-
     display: grid;
-    grid-template-columns: var(--edge) repeat(3, minmax(0, 1fr)) var(--edge);
-    grid-template-rows: var(--edge) repeat(3, auto) var(--edge);
-    gap: var(--seam);
-    min-height: min(82vh, 52rem);
-    padding: 0 var(--gutter);
+    gap: 3.5rem;
+    align-items: center;
+    padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) clamp(4rem, 9vw, 7rem);
   }
 
-  .cell {
-    background: var(--void);
-    animation: appear 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-    animation-delay: calc(var(--i) * 35ms);
-  }
-
-  .void {
-    grid-area: 2 / 2 / 5 / 5;
-    align-self: center;
+  .copy {
     display: grid;
+    justify-items: start;
     gap: 1.5rem;
-    max-width: 40rem;
-    padding: clamp(1.5rem, 5vw, 4rem) clamp(0.5rem, 3vw, 3rem);
+  }
+
+  .badge {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .badge:hover {
+    color: var(--text);
   }
 
   h1 {
     font-size: var(--step-3);
-    font-weight: 600;
+    line-height: 0.95;
   }
 
-  p {
-    max-width: 34rem;
-    font-size: clamp(var(--step-0), 1rem + 0.4vw, 1.3rem);
+  .lede {
+    max-width: 32rem;
+    font-size: 1.15rem;
     color: var(--muted);
   }
 
-  @keyframes appear {
-    from {
-      opacity: 0;
-      transform: scale(0.94);
-    }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .cell {
-      animation: none;
+  .demo {
+    min-width: 0;
+    margin-right: 14px;
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
     }
   }
 </style>
