@@ -10,36 +10,10 @@ interface Props {
 
 const { product, size } = Astro.props;
 const head = origin(product.head);
-const colours = [
-  `--cells-light: ${product.light.cells}`,
-  `--head-light: ${product.light.head}`,
-  `--cells-dark: ${product.dark.cells}`,
-  `--head-dark: ${product.dark.head}`,
-].join('; ');
 ---
 
 <!-- A product keeps its own colours on the barevoid page; only the grid is shared. -->
-<svg class="product-mark" viewBox={`0 0 ${EXTENT} ${EXTENT}`} width={size} height={size} style={colours} aria-hidden="true">
-  <g class="cells" set:html={rects(product.mark)} />
-  <rect class="head" x={head.x} y={head.y} width={CELL} height={CELL} />
+<svg viewBox={`0 0 ${EXTENT} ${EXTENT}`} width={size} height={size} aria-hidden="true">
+  <g fill={product.colours.cells} set:html={rects(product.mark)} />
+  <rect x={head.x} y={head.y} width={CELL} height={CELL} fill={product.colours.head} />
 </svg>
-
-<style>
-  .cells {
-    fill: var(--cells-light);
-  }
-
-  .head {
-    fill: var(--head-light);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .cells {
-      fill: var(--cells-dark);
-    }
-
-    .head {
-      fill: var(--head-dark);
-    }
-  }
-</style>
