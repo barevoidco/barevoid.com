@@ -1,32 +1,52 @@
 ---
 import Mark from './Mark.astro';
+
+const links = [
+  { href: '/#products', label: 'Products' },
+  { href: '/#principles', label: 'Principles' },
+  { href: '/#open-source', label: 'Open source' },
+];
 ---
 
-<header class="bar">
-  <a class="brand" href="/">
-    <Mark size={22} />
-    <span class="wordmark">barevoid</span>
-  </a>
-  <nav aria-label="Elsewhere">
-    <a href="https://github.com/barevoidco">GitHub</a>
-    <a href="mailto:contact@barevoid.com">Email</a>
-  </nav>
+<header class="header">
+  <div class="frame bar">
+    <a class="brand" href="/" aria-label="barevoid home">
+      <Mark size={20} />
+      <span class="wordmark">barevoid</span>
+    </a>
+    <nav aria-label="Sections">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="actions">
+      <a class="org" href="https://github.com/barevoidco">github/barevoidco</a>
+      <a class="button primary" href="mailto:contact@barevoid.com">Get in touch</a>
+    </div>
+  </div>
 </header>
 
 <style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(8 9 11 / 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
   .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.1rem var(--gutter);
+    gap: 2rem;
+    height: 4rem;
+    padding: 0 var(--gutter);
+    border-inline-color: transparent;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--text);
     text-decoration: none;
   }
 
@@ -36,23 +56,54 @@ import Mark from './Mark.astro';
 
   .wordmark {
     font-stretch: var(--wide);
-    font-weight: 640;
-    font-size: 1.2rem;
+    font-weight: 650;
+    font-size: 1.1rem;
     letter-spacing: -0.02em;
   }
 
   nav {
     display: flex;
-    gap: 1.25rem;
-    font-size: 1rem;
+    gap: 1.75rem;
+    font-size: 0.92rem;
   }
 
   nav a {
-    color: var(--text);
+    color: var(--muted);
     text-decoration: none;
+    transition: color 0.15s;
   }
 
   nav a:hover {
-    color: var(--void-text);
+    color: var(--text);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  .org {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .org:hover {
+    color: var(--text);
+  }
+
+  .actions .button {
+    min-height: 2.25rem;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 52rem) {
+    nav,
+    .org {
+      display: none;
+    }
   }
 </style>
