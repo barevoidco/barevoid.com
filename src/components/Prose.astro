@@ -1,0 +1,71 @@
+---
+/** Typesets rendered Markdown: posts and other long-form text. */
+---
+
+<div class="prose"><slot /></div>
+
+<style>
+  .prose {
+    max-width: 40rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #d7d7d2;
+  }
+
+  .prose :global(> * + *) {
+    margin-top: 1.25em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2.25em;
+    font-size: 1.6rem;
+    color: var(--text);
+  }
+
+  .prose :global(h3) {
+    margin-top: 2em;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+
+  .prose :global(a) {
+    color: var(--text);
+    text-decoration-color: var(--signal);
+    text-underline-offset: 0.18em;
+  }
+
+  .prose :global(code) {
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    background: var(--panel-raised);
+  }
+
+  .prose :global(pre) {
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    font-size: 0.85rem;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--signal);
+    color: var(--muted);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.4em;
+  }
+</style>
