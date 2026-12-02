@@ -1,24 +1,28 @@
 ---
 const principles = [
   {
-    title: 'One job each',
-    text: 'Each tool does one job and stays out of the others. Storage, transport, scheduling and identity belong to the program it runs in.',
+    title: 'First principles',
+    text: 'Start from the problem, not from how it\u2019s usually solved.',
   },
   {
-    title: 'Libraries before apps',
-    text: 'Everything starts as a library you can embed. Our own apps are built on it the way yours would be.',
+    title: 'Question conventions',
+    text: 'If something is there only because it always has been, it has to earn its place again.',
   },
   {
-    title: 'State you can read',
-    text: 'Append-only logs and plain files. Nothing hidden, everything replayable.',
+    title: 'Nothing unnecessary',
+    text: 'Every dependency, option and layer has to justify itself. What\u2019s left is easier to read, run and trust.',
   },
   {
-    title: 'Open by default',
-    text: 'What we ship is MIT licensed, and its source is yours to read, change and run.',
+    title: 'Build with purpose',
+    text: 'Each tool does one job and does it completely, rather than many jobs halfway.',
   },
   {
     title: 'Fix the cause',
-    text: 'A failing test points at a defect. We fix the defect and keep the test, rather than retry, wait or skip our way past it.',
+    text: 'When something breaks, we find out why and fix that, rather than retry, wait or work around it.',
+  },
+  {
+    title: 'Open source',
+    text: 'Our tools are MIT licensed. Their source is yours to read, change and run.',
   },
 ];
 ---
@@ -26,10 +30,7 @@ const principles = [
 <section id="approach" class="approach" aria-labelledby="approach-title">
   <div class="intro">
     <h2 id="approach-title">Approach</h2>
-    <p>
-      Start from first principles, challenge existing conventions, eliminate unnecessary complexity, and
-      build with purpose. In practice, for every barevoid tool, that means:
-    </p>
+    <p>How barevoid builds, whatever it builds.</p>
   </div>
   <div class="grid">
     {
@@ -64,11 +65,15 @@ const principles = [
     color: var(--muted);
   }
 
+  /*
+   * Hairlines draw the grid, and the cells stay transparent so the page's
+   * grain runs through them. Each cell draws its right and bottom edge and
+   * the grid its top and left, which holds for any number of columns.
+   */
   .grid {
     display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
   }
 
   .cell {
@@ -76,7 +81,8 @@ const principles = [
     align-content: start;
     gap: 0.6rem;
     padding: 1.75rem;
-    background: var(--ground);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
   h3 {
@@ -97,16 +103,7 @@ const principles = [
 
   @media (min-width: 64rem) {
     .grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    /* Three across, then two wider ones: five principles fill the frame without a hole. */
-    .cell {
-      grid-column: span 2;
-    }
-
-    .cell:nth-child(n + 4) {
-      grid-column: span 3;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
