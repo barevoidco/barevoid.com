@@ -1,0 +1,51 @@
+---
+import { COUNTER, DOT } from '../lib/mark';
+
+// The mark's void and dot as hairline circles at page scale, in the mark's
+// own proportion: the inner circle is to the outer as the dot is to the counter.
+const outer = 100;
+const inner = (outer * DOT.r) / COUNTER.r;
+---
+
+<!--
+  The page's one background: the void, fixed behind everything, so every
+  section scrolls past the same shape.
+-->
+<svg class="void" viewBox="-101 -101 202 202" aria-hidden="true">
+  <circle r={outer} />
+  <circle class="inner" r={inner} />
+</svg>
+
+<style>
+  .void {
+    position: fixed;
+    z-index: -1;
+    top: 50%;
+    right: -22%;
+    width: min(64rem, 120vw);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: rgb(243 243 240 / 0.09);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+
+  /* Hairlines whatever the circle's size. */
+  .void circle {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .void .inner {
+    stroke: rgb(243 243 240 / 0.055);
+  }
+
+  @media (max-width: 52rem) {
+    .void {
+      top: auto;
+      bottom: -30%;
+      right: -60%;
+      transform: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Void from '../components/Void.astro';
 
 interface Props {
   title: string;
@@ -38,6 +39,7 @@ const imageUrl = new URL(image, Astro.site);
     <meta name="theme-color" content="#08090b" />
   </head>
   <body>
+    <Void />
     <slot />
   </body>
 </html>
