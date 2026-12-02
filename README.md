@@ -27,8 +27,9 @@ links out.
 **Mark.** A lowercase b whose bowl holds the void, a round counter, with one
 dot at its centre. The dot is the only colour in the brand. The geometry is a
 few constants in [`src/lib/mark.ts`](src/lib/mark.ts), with tests that keep
-the dot centred and the bowl wall even; the header mark, the hero, the 404
-page and the favicon are all drawn from it. Never redraw the mark by hand.
+the dot centred and the bowl wall even; the header mark, the 404 page and
+the favicon are all drawn from it. The dot also stands alone as the full stop
+of the hero's "The rest is void." Never redraw the mark by hand.
 
 **Colour.** Dark only.
 
@@ -37,10 +38,9 @@ page and the favicon are all drawn from it. Never redraw the mark by hand.
 | Ground | `#0B0B0C` | page background                                  |
 | Panel  | `#111113` | the zelk teaser                                  |
 | Line   | `#222226` | hairlines between sections and cells             |
-| Ghost  | `#18181B` | the mark at hero scale, receding into the ground |
 | Text   | `#F3F3F0` | text, the mark, primary buttons                  |
 | Muted  | `#A3A39D` | secondary text                                   |
-| Signal | `#FF5A33` | the dot; status, focus and the email underline   |
+| Signal | `#FF5A33` | the dot and the headline's full stop; status, focus and the email underline |
 
 Signal is the one colour: it marks what is live, focused or the next step,
 never decoration. Products keep their own colours on the page (zelk's mark and
