@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://barevoid.com/sitemap-index.xml
