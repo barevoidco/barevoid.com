@@ -48,6 +48,8 @@ code,
 kbd,
 pre {
   font-family: var(--mono);
+  /* Show code as typed: a ligature turns != into a symbol Go doesn't have. */
+  font-variant-ligatures: none;
 }
 
 :focus-visible {
