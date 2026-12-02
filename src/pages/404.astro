@@ -1,27 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import Mark from '../components/Mark.astro';
+import Void from '../components/Void.astro';
 ---
 
 <Base title="Page not found: barevoid" description="This page doesn't exist on barevoid.com.">
   <Header />
   <div class="frame">
     <main class="missing">
+      <Void />
       <Mark size={96} />
       <h1>Nothing here.</h1>
-      <p>This page doesn't exist. Check the address, or go back to the <a href="/">barevoid home page</a>.</p>
+      <p>This page doesn't exist. Check the address, or start again from the home page.</p>
       <a class="button primary" href="/">Go home</a>
     </main>
+    <Footer />
   </div>
 </Base>
 
 <style>
   .missing {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
+    align-content: center;
     gap: 1.5rem;
     justify-items: start;
-    max-width: 40rem;
     padding: clamp(4rem, 14vh, 9rem) var(--gutter);
   }
 
@@ -31,11 +38,7 @@ import Mark from '../components/Mark.astro';
   }
 
   p {
+    max-width: 34rem;
     color: var(--muted);
-  }
-
-  p a {
-    color: var(--text);
-    text-decoration-color: var(--signal);
   }
 </style>

@@ -65,6 +65,29 @@ pre {
   border-inline: 1px solid var(--line);
 }
 
+/*
+ * The page fills the window however little is on it: the frame runs to the
+ * bottom edge and the footer sits there, rather than both stopping halfway
+ * down a short page.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > .frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+body > .frame > main {
+  flex: 1;
+}
+
 .wordmark {
   font-weight: 600;
   letter-spacing: -0.035em;
