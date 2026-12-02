@@ -1,4 +1,9 @@
+---
+import Void from './Void.astro';
+---
+
 <section class="hero" aria-labelledby="hero-title">
+  <Void />
   <h1 id="hero-title">
     The rest <br />is void<span class="stop" aria-hidden="true"></span><span class="visually-hidden">.</span>
   </h1>
@@ -16,6 +21,9 @@
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     gap: clamp(2.5rem, 5vw, 4rem);
     padding: clamp(4.5rem, 12vw, 9rem) var(--gutter) clamp(4rem, 9vw, 7rem);

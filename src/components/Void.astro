@@ -8,8 +8,8 @@ const inner = (outer * DOT.r) / COUNTER.r;
 ---
 
 <!--
-  The page's one background: the void, fixed behind everything, so every
-  section scrolls past the same shape.
+  The void behind the hero: it scrolls away with the hero, and the rest of
+  the page is left bare. The rest is void.
 -->
 <svg class="void" viewBox="-101 -101 202 202" aria-hidden="true">
   <circle r={outer} />
@@ -18,7 +18,7 @@ const inner = (outer * DOT.r) / COUNTER.r;
 
 <style>
   .void {
-    position: fixed;
+    position: absolute;
     z-index: -1;
     top: 50%;
     right: -22%;
