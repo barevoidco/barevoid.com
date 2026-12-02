@@ -1,0 +1,15 @@
+# Response headers for Cloudflare Pages.
+
+/*
+  # Only this site's own files may run or style the page. Inline style
+  # attributes stay allowed: components set CSS custom properties with them.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), hid=()
+
+# Built assets have content hashes in their names, so a changed file is a new
+# URL and the old one can be cached for good.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
