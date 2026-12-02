@@ -29,9 +29,8 @@ export interface Product {
 const row = (r: number, from: number, to: number): Cell[] =>
   Array.from({ length: to - from + 1 }, (_, i) => ({ row: r, col: from + i }));
 
-// The module path follows the barevoid.com import path planned for zelk's
-// move to the barevoidco organisation; the code still lives elsewhere today.
-const zelkModule = 'barevoid.com/zelk';
+// zelk is imported from its repository in the barevoidco organisation.
+const zelkModule = 'github.com/barevoidco/zelk';
 
 export const products: readonly Product[] = [
   {
