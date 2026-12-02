@@ -11,7 +11,7 @@
     "dev": "astro dev",
     "test": "vitest run",
     "check": "astro check",
-    "build": "astro check && vitest run && astro build",
+    "build": "astro check && vitest run && astro build && node scripts/check-inline.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
