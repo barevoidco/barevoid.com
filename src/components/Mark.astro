@@ -1,0 +1,24 @@
+---
+import { EXTENT, frame } from '../lib/grid';
+import { rects } from '../lib/svg';
+
+interface Props {
+  /** Rendered width and height, in CSS pixels. */
+  size: number;
+  /** Accessible name; leave empty when text beside the mark already names it. */
+  label?: string;
+}
+
+const { size, label = '' } = Astro.props;
+---
+
+<svg
+  viewBox={`0 0 ${EXTENT} ${EXTENT}`}
+  width={size}
+  height={size}
+  fill="currentColor"
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={rects(frame())}
+/>
