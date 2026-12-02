@@ -1,58 +1,52 @@
 ---
-import Terminal from './Terminal.astro';
+import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="copy">
-    <a class="badge" href="#zelk"><span class="status">zelk is in pre-release</span></a>
     <h1 id="hero-title">The rest<br />is void.</h1>
     <p class="lede">
-      barevoid builds developer tools and AI infrastructure from first principles. Small binaries, plain
-      interfaces, nothing you didn't ask for.
+      barevoid is an independent maker of developer tools and AI infrastructure. We build small, plain
+      software that does one job well, and leave the rest to you.
     </p>
     <div class="ctas">
-      <a class="button primary" href="#zelk">Explore zelk</a>
-      <a class="button" href="#principles">How we build</a>
+      <a class="button primary" href="#work">See our work</a>
+      <a class="button" href="mailto:contact@barevoid.com">Get in touch</a>
     </div>
   </div>
-  <div class="demo">
-    <Terminal />
-  </div>
+  <!-- The mark at page scale: the b recedes into the ground and only the dot keeps its colour. -->
+  <svg class="giant" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+    <path fill-rule="evenodd" d={BODY} />
+    <circle class="dot" cx={DOT.cx} cy={DOT.cy} r={DOT.r} />
+  </svg>
 </section>
 
 <style>
   .hero {
+    position: relative;
     display: grid;
-    gap: 3.5rem;
+    gap: 3rem;
     align-items: center;
-    padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) clamp(4rem, 9vw, 7rem);
+    padding: clamp(4rem, 11vw, 8.5rem) var(--gutter) clamp(4rem, 10vw, 8rem);
+    overflow: hidden;
   }
 
   .copy {
+    position: relative;
+    z-index: 1;
     display: grid;
     justify-items: start;
-    gap: 1.5rem;
-  }
-
-  .badge {
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--line-strong);
-    color: var(--muted);
-    text-decoration: none;
-  }
-
-  .badge:hover {
-    color: var(--text);
+    gap: 1.75rem;
   }
 
   h1 {
     font-size: var(--step-3);
-    line-height: 0.95;
+    line-height: 0.92;
   }
 
   .lede {
-    max-width: 32rem;
-    font-size: 1.15rem;
+    max-width: 31rem;
+    font-size: 1.2rem;
     color: var(--muted);
   }
 
@@ -60,18 +54,40 @@ import Terminal from './Terminal.astro';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
 
-  .demo {
-    min-width: 0;
-    margin-right: 14px;
+  .giant {
+    justify-self: end;
+    width: min(22rem, 52vw);
+    height: auto;
   }
 
-  @media (min-width: 64rem) {
+  .giant path {
+    fill: var(--ghost);
+  }
+
+  .dot {
+    fill: var(--signal);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: land 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.25s backwards;
+  }
+
+  @keyframes land {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @media (min-width: 60rem) {
     .hero {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 4rem;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .giant {
+      width: min(26rem, 100%);
+      margin-block: -2rem;
     }
   }
 </style>
