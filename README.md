@@ -73,8 +73,8 @@ links out.
 **Mark.** A lowercase b whose bowl holds the void, a round counter, with one
 dot at its centre. The dot is the only colour in the brand. The geometry is a
 few constants in [`src/lib/mark.ts`](src/lib/mark.ts), with tests that keep
-the dot centred and the bowl wall even; the header mark, the 404 page and
-the favicon are all drawn from it. The dot also stands alone as the full stop
+the dot centred and the bowl wall even; the header mark, the 404 page,
+the favicon and the hero's void are all drawn from it. The dot also stands alone as the full stop
 of the hero's "The rest is void." Never redraw the mark by hand.
 
 **Colour.** Dark only.
@@ -93,10 +93,11 @@ never decoration. Products keep their own colours on the page (zelk's mark and
 teaser use zelk's Bone and Ion) and barevoid never borrows them. The tokens
 live in [`src/styles/tokens.css`](src/styles/tokens.css).
 
-**Texture.** The ground carries a fine grain. The hero carries a field of
-dots, the mark's dot repeated as a texture, fading out before it reaches the
-headline; on a desktop, the dots near the pointer light up in Signal. Both
-are static for readers who prefer reduced motion.
+**Background.** Only the hero has one: the void, two hairline circles in
+the mark's proportion (the inner is to the outer as the dot is to the
+counter), running off the right edge. It scrolls away with the hero, and
+every section after it stays bare: the rest is void. The preview images
+carry the same circles.
 
 **Type.** [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) for
 everything read; the wordmark is Hanken Grotesk 600, always lowercase:

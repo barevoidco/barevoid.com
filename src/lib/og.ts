@@ -1,7 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { hankenGrotesk } from './fonts';
-import { BODY, DOT, HEIGHT, WIDTH } from './mark';
+import { BODY, COUNTER, DOT, HEIGHT, WIDTH } from './mark';
 
 /** Size of a social preview image, the one Open Graph and X both expect. */
 export const OG_WIDTH = 1200;
@@ -37,17 +37,17 @@ function markUri(): string {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
-// The hero's dot field: a grid of dots that fades out towards the left, where
-// the title is. Drawn as one SVG so its fade comes from an SVG mask.
-function fieldUri(): string {
+// The hero's void: two hairline circles, inner to outer as the mark's dot is
+// to its counter, running off the right edge as on the site.
+function voidUri(): string {
+  const outer = 300;
+  const inner = (outer * DOT.r) / COUNTER.r;
+  const cx = OG_WIDTH - 140;
+  const cy = OG_HEIGHT / 2;
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}">` +
-    `<defs><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse">` +
-    `<circle cx="14" cy="14" r="1.6" fill="${text}" fill-opacity="0.24"/></pattern>` +
-    `<radialGradient id="g" cx="0.88" cy="0.12" r="0.75"><stop offset="0" stop-color="#fff"/>` +
-    `<stop offset="0.55" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
-    `<mask id="m"><rect width="100%" height="100%" fill="url(#g)"/></mask></defs>` +
-    `<rect width="100%" height="100%" fill="url(#p)" mask="url(#m)"/></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="none">` +
+    `<circle cx="${cx}" cy="${cy}" r="${outer}" stroke="${text}" stroke-opacity="0.12" stroke-width="1.5"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="${inner}" stroke="${text}" stroke-opacity="0.08" stroke-width="1.5"/></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
@@ -80,7 +80,7 @@ function card({ kicker, lines }: OgCard): Node {
       fontFamily: 'Hanken Grotesk',
     },
     [
-      el('img', { position: 'absolute', top: 0, left: 0 }, undefined, { src: fieldUri(), width: OG_WIDTH, height: OG_HEIGHT }),
+      el('img', { position: 'absolute', top: 0, left: 0 }, undefined, { src: voidUri(), width: OG_WIDTH, height: OG_HEIGHT }),
       el('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
         el('img', {}, undefined, { src: markUri(), width: (markHeight * WIDTH) / HEIGHT, height: markHeight }),
         el('div', { fontSize: 46, fontWeight: 600, letterSpacing: -1.6 }, 'barevoid'),
