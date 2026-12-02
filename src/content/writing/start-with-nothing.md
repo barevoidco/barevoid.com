@@ -26,8 +26,9 @@ licensed.
 
 ## What comes next
 
-zelk is in pre-release, and its source opens with the first release. Right
-now barevoid is just me, and I'm looking for collaborators who want to build
-things this way. If that's you, write to
+zelk is in pre-release, and its source opens with the first release. barevoid
+isn't a company: right now it's just me and these projects, and I'm looking
+for people who want to contribute to them and build things this way. It's
+open-source work, not a paid role. If that's you, write to
 [contact@barevoid.com](mailto:contact@barevoid.com) with something you've
 made.

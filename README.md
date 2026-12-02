@@ -67,7 +67,7 @@ project is one step in the Pages dashboard (Custom domains).
 ## Identity
 
 barevoid is the maker; its products each have a site and an identity of their
-own. barevoid.com is about the company, and lists products as an index that
+own. barevoid.com is about barevoid itself, and lists products as an index that
 links out.
 
 **Mark.** A lowercase b whose bowl holds the void, a round counter, with one

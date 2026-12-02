@@ -1,0 +1,56 @@
+<section id="contribute" class="contribute" aria-labelledby="contribute-title">
+  <div class="text">
+    <h2 id="contribute-title">Build with us.</h2>
+    <p>
+      barevoid is not a company. It's one person building open-source tools, and I'm looking for
+      contributors: curious, enthusiastic people who want to build things from first principles, whether
+      you're early in your career or not.
+    </p>
+    <p>
+      This is open-source work, not a paid role. Pick up an issue, send a fix or an idea, or write to me with
+      something you've made and what you'd like to work on.
+    </p>
+  </div>
+  <div class="ctas">
+    <a class="button primary" href="https://github.com/barevoidco">See the projects</a>
+    <a class="button" href="mailto:contact@barevoid.com?subject=Contributing%20to%20barevoid">Write to me</a>
+  </div>
+</section>
+
+<style>
+  .contribute {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+    border-top: 1px solid var(--line);
+  }
+
+  .text {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  h2 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 60rem) {
+    .contribute {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem;
+    }
+  }
+</style>
