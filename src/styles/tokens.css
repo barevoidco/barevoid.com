@@ -1,40 +1,40 @@
 /*
- * The barevoid identity: Plaster, Ink and Slate on the page, and Void, an
- * ultramarine after Yves Klein's blue, for the field, the mark and links.
- * Void is a surface colour; text set on it is always Plaster.
+ * The barevoid identity. The page is the void: near-black surfaces separated
+ * by hairlines, like the gaps between the cells of the mark. Void, an
+ * ultramarine after Yves Klein's blue, is the one brand colour; it marks the
+ * brand and what can be acted on. Products bring their own colours.
  */
 :root {
-  --plaster: #eceeec;
-  --ink: #15171b;
-  --slate: #5b6068;
-  --void: #002fa7;
-  --void-text: #002fa7;
-  --rule: #d4d7d5;
+  color-scheme: dark;
 
-  --ground: var(--plaster);
-  --text: var(--ink);
-  --muted: var(--slate);
-  --on-void: var(--plaster);
+  --ground: #08090b;
+  --panel: #0e1013;
+  --panel-raised: #14171b;
+  --line: #1f232a;
+  --line-strong: #2c313a;
+
+  --text: #eceef1;
+  --muted: #959ca6;
+  --dim: #636a74;
+
+  /* Void as a surface, and Void lifted for text, marks and focus on dark. */
+  --void: #002fa7;
+  --void-text: #6c86ff;
+
+  --bone: #eceeec;
+  --on-bone: #08090b;
+  --amber: #f2b33d;
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  /* Expanded is the display width; normal width is for reading. */
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   --wide: 125%;
 
-  --step-0: 1.125rem;
-  --step-1: 1.5rem;
-  --step-2: 2rem;
-  --step-3: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --step-3: clamp(3rem, 1.8rem + 5.2vw, 5.75rem);
 
-  --measure: 64ch;
-  --gutter: clamp(1rem, 4vw, 3rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #0e1014;
-    --text: #e4e6e4;
-    --muted: #9aa0a8;
-    --void-text: #7d95ff;
-    --rule: #262a31;
-  }
+  --page: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
 }
