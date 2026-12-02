@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Mark from '../components/Mark.astro';
+---
+
+<Base title="Page not found: barevoid" description="This page doesn't exist on barevoid.com.">
+  <Header />
+  <main class="missing">
+    <Mark size={96} />
+    <h1>Nothing here.</h1>
+    <p>This page doesn't exist. Check the address, or go to the <a href="/">barevoid home page</a>.</p>
+  </main>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    max-width: var(--measure);
+    padding: clamp(4rem, 14vh, 9rem) var(--gutter);
+  }
+
+  .missing :global(svg) {
+    color: var(--void-text);
+  }
+
+  h1 {
+    font-size: var(--step-3);
+  }
+</style>
