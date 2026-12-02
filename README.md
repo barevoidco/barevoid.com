@@ -18,6 +18,52 @@ npm run preview   # serve dist/
 
 `npm run build` fails on any type error or failing test.
 
+## What the build makes
+
+Everything is static, generated at build time into `dist/`:
+
+- **Pages:** the home page, `/writing/` and one page per post, `/brand/`, and
+  a 404 page.
+- **Feeds:** `/rss.xml` for writing, and `/sitemap-index.xml`, which
+  `robots.txt` names.
+- **Images:** a social preview for each page under `/og/`
+  ([`src/lib/og.ts`](src/lib/og.ts)), the brand files under `/brand/`
+  ([`src/lib/brand.ts`](src/lib/brand.ts)) and `/favicon.svg`, all drawn
+  from the mark's geometry in [`src/lib/mark.ts`](src/lib/mark.ts). The
+  wordmark in generated images is real Hanken Grotesk, turned into outlines.
+
+## Writing
+
+A post is a Markdown file in [`src/content/writing/`](src/content/writing/);
+its file name is its address. The front matter needs a title, a one-line
+description and a date:
+
+```md
+---
+title: Start with nothing
+description: Why barevoid is called barevoid, and what it is for.
+date: 2026-12-02
+draft: true   # optional: shown by npm run dev, left out of the build
+---
+```
+
+The post appears on `/writing/`, among the latest three on the home page, in
+the feed and the sitemap, with its own preview image.
+
+## Deploying
+
+The site deploys to Cloudflare Pages from this repository:
+
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Build command    | `npm run build` |
+| Output directory | `dist`          |
+| Node version     | `.node-version` |
+
+The free plan covers it: unlimited static requests and bandwidth, and a
+custom domain. barevoid.com is on Cloudflare already, so pointing it at the
+project is one step in the Pages dashboard (Custom domains).
+
 ## Identity
 
 barevoid is the maker; its products each have a site and an identity of their
