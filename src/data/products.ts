@@ -40,7 +40,7 @@ export const products: readonly Product[] = [
     status: 'pre-release',
     module: zelkModule,
     forms: ['Go library', 'CLI', 'terminal UI', 'ACP for editors'],
-    pending: 'Its own site and source open with the first release.',
+    href: 'https://zelk.barevoid.com',
     mark: [
       ...row(0, 0, 4),
       { row: 1, col: 3 },
