@@ -1,66 +1,51 @@
 ---
-import { BOWL, PIXEL } from '../lib/mark';
+import { arc, DOT, END, INNER, OUTER, point, RING, START } from '../lib/mark';
 
-const guides = [0, 25, 50, 75, 100];
-const top = 'M0 0L25 -20H50L25 0Z M25 25L50 5H100L75 25Z';
-const side = 'M25 0L50 -20V5L25 25Z M100 50L125 30V55L100 75Z';
-const bevel = 'M75 25L100 5L125 30L100 50Z';
+// Cross sections along the extrusion and five-degree divisions on its face.
+const layers = Array.from({ length: 16 }, (_, i) => (16 - i) / 2);
+const spokes = Array.from({ length: (END - START) / 5 + 1 }, (_, i) => {
+  const angle = START + 5 * i;
+  return `M${point(INNER, angle)}L${point(OUTER, angle)}`;
+}).join(' ');
 ---
 <figure aria-label="Construction of the barevoid mark">
   <svg viewBox="0 0 560 560" aria-hidden="true" class="drawing" fill="none">
     <defs>
-      <pattern id="grid" width="6.25" height="6.25" patternUnits="userSpaceOnUse">
-        <path d="M0 6.25V0H6.25" stroke="#bbbcc1" stroke-width=".22"/>
-      </pattern>
-      <pattern id="hatch" width="1.25" height="1.25" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
-        <path d="M.5 0V1.25" stroke="#f3f3f6" stroke-width=".34"/>
-      </pattern>
-      <linearGradient id="face" x1="0" y1="0" x2=".85" y2="1">
-        <stop stop-color="#4b4c50"/><stop offset=".54" stop-color="#242528"/><stop offset="1" stop-color="#121214"/>
+      <path id="breach-ring" d={RING} />
+      <linearGradient id="steel" x2=".4" y2="1">
+        <stop stop-color="#999a9e"/><stop offset=".44" stop-color="#35363b"/><stop offset="1" stop-color="#151518"/>
       </linearGradient>
-      <linearGradient id="edge" x2="0" y2="1">
-        <stop stop-color="#3e3e42"/><stop offset="1" stop-color="#18181a"/>
+      <linearGradient id="face">
+        <stop stop-color="#414248"/><stop offset="1" stop-color="#151518"/>
       </linearGradient>
-      <radialGradient id="reflected" cx=".94" cy=".14" r=".37">
-        <stop stop-color="var(--signal)" stop-opacity=".68"/><stop offset="1" stop-color="var(--signal)" stop-opacity="0"/>
+      <radialGradient id="sphere" cx=".32" cy=".22" r=".8">
+        <stop stop-color="#ffa68b"/><stop offset=".55" stop-color="var(--signal)"/><stop offset="1" stop-color="#c42d0d"/>
       </radialGradient>
-      <linearGradient id="signal-face" x2="0" y2="1">
-        <stop stop-color="#ff7959"/><stop offset="1" stop-color="var(--signal)"/>
-      </linearGradient>
     </defs>
     <g stroke="#85858a" stroke-width="1.25">
       {[28,532].flatMap(x => [40,520].map(y => <path d={`M${x-5} ${y}h10m-5 -5v10`} />))}
     </g>
-    <g class="projection" stroke-linejoin="round" stroke-width=".36">
-      <g stroke="#8d8d94" stroke-width=".24" stroke-dasharray="1.45 1.6">
-        {guides.map(n => <path d={`M${n} -24V120M-22 ${n}H126`}/>)}
-        <path class="depth" d="M-18 14.4L46 -36.8M-18 114.4L18 85.6M55 116L130 56M72 22.4L137 -29.6M92 31.4L137 -4.6"/>
-      </g>
-      <g stroke="#dbdce0" class="depth">
-        <path fill="#69696d" d={top}/>
-        <path fill="url(#hatch)" d={top}/>
-        <path fill="url(#reflected)" d={top} stroke="none"/>
-        <path fill="url(#edge)" d={side}/>
-        <path fill="#434448" d={bevel}/>
-        <path fill="url(#hatch)" opacity=".38" d={bevel}/>
-        <path fill="#151517" d="M100 75L125 55L100 80L75 100Z"/>
-        <path fill="#191a1d" d="M25 50H37.5V65L25 75Z"/>
-        <path fill="#3c3d41" d="M25 75L37.5 65H75V75Z"/>
-        <path fill="url(#hatch)" d="M25 75L37.5 65H75V75Z"/>
-      </g>
-      <path fill="url(#face)" fill-rule="evenodd" d={BOWL}/>
-      <path class="surface" fill="url(#grid)" stroke="#e0e0e3" fill-rule="evenodd" d={BOWL}/>
-      <path class="solid" fill="var(--signal)" fill-rule="evenodd" d={BOWL}/>
-      <g class="depth" stroke="var(--signal)" stroke-width=".28" stroke-dasharray="1 1.4">
-        <path d="M81.25 -4.25V20M100 -4.25V5M118.75 -19.25V11"/>
-      </g>
-      <g class="pixel" stroke="#ff9075">
-        <g class="depth">
-          <path fill="#ff987f" d="M81.25 0L100 -15H118.75L100 0Z"/>
-          <path fill="#c33516" d="M100 0L118.75 -15V3.75L100 18.75Z"/>
+    <g class="projection">
+      <g class="depth">
+        <g stroke="#77777c" stroke-dasharray=".5 .625" stroke-width=".11">
+          <circle r="28"/><circle r="15.75"/>
+          <path d="M-32 0H35M0 -32V31M-24 24L28 -28M-25.5 -25V24M25.5 -25V23M-26 -25.5H29M-18 25.5H25"/>
         </g>
-        <path fill="url(#signal-face)" d={PIXEL}/>
+        {layers.map(z => (
+          <use href="#breach-ring" transform={`translate(${z} ${-z * .68})`}
+            fill="url(#steel)" stroke={z === 8 ? '#ddd' : '#77777c'} stroke-width=".12"/>
+        ))}
+        <path d="M14 -14L27 -27" stroke="var(--signal)" stroke-dasharray=".4 .5" stroke-width=".13"/>
       </g>
+      <use href="#breach-ring" fill="var(--text)" />
+      <g class="surface">
+        <use href="#breach-ring" fill="url(#face)" stroke="var(--text)" stroke-width=".18"/>
+        <path d={spokes + arc(22)} stroke="#a0a0a8" stroke-width=".085" opacity=".75"/>
+      </g>
+    </g>
+    <g class="dot">
+      <circle r={DOT.r} fill="var(--signal)"/>
+      <circle class="surface" r={DOT.r} fill="url(#sphere)" stroke="#ff8259" stroke-width=".12"/>
     </g>
   </svg>
   <figcaption>
@@ -85,16 +70,14 @@ const bevel = 'M75 25L100 5L125 30L100 50Z';
     mask-image: radial-gradient(ellipse, black 32%, transparent 72%);
   }
   .drawing { position: relative; width: 100%; display: block; }
-  .projection { transform: matrix(3, 1.18, 0, 3.3, 92, 91); }
-  .pixel { transform: translateY(-23px); }
-  .projection, .pixel { transition: transform .5s cubic-bezier(.22,.75,.25,1); }
+  .projection { transform: matrix(7.28, 1.84, 0, 8, 254, 301); }
+  .dot { transform: translate(425px, 121px) scale(8); }
+  .projection, .dot { transition: transform .5s cubic-bezier(.22,.75,.25,1); }
   .depth, .surface { transition: opacity .25s .12s; }
-  .solid { opacity: 0; transition: opacity .25s; }
   figure:has([value="2D"]:checked) {
-    .projection { transform: matrix(3.4,0,0,3.4,110,110); }
-    .pixel { transform: translateY(0); }
+    .projection { transform: translate(280px, 280px) scale(7); }
+    .dot { transform: translate(280px, 280px) scale(7) translate(20.5px, -20.5px); }
     .depth, .surface { opacity: 0; transition-delay: 0s; }
-    .solid { opacity: 1; transition-delay: .12s; }
   }
   figcaption { position: absolute; left: 13%; bottom: 7%; transform: translateY(50%); }
   fieldset {

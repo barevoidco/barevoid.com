@@ -1,7 +1,8 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { hankenGrotesk } from './fonts';
-import { BODY, HEIGHT, WIDTH } from './mark';
+import { DOT, HEIGHT, ON_DARK, RING, WIDTH } from './mark';
+import { markSvg } from './brand';
 
 /** Size of a social preview image, the one Open Graph and X both expect. */
 export const OG_WIDTH = 1200;
@@ -30,15 +31,13 @@ function el(type: string, style: Record<string, string | number>, children?: Chi
 }
 
 function markUri(): string {
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
-    `<path fill="${signal}" fill-rule="evenodd" d="${BODY}"/></svg>`;
+  const svg = markSvg(ON_DARK);
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
 // A construction drawing of the mark on the right edge of each card.
 function voidUri(): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}"><path transform="matrix(3 1.18 0 3.3 926 72)" d="${BODY}" fill="none" stroke="${signal}" stroke-width="0.8"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}"><g transform="translate(1040 310) scale(5.5)"><path d="${RING}" fill="none" stroke="${text}" stroke-width=".35"/><circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${signal}"/></g></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
@@ -84,9 +83,9 @@ function card({ kicker, lines }: OgCard): Node {
           lines.map((line, i) =>
             el('div', { display: 'flex', alignItems: 'flex-end' }, [
               line,
-              // Echo the detached pixel in the headline punctuation.
+              // Echo the orange dot in the headline punctuation.
               ...(i === lines.length - 1
-                ? [el('div', { width: size / 5, height: size / 5, marginLeft: size / 13, marginBottom: size / 7.5, backgroundColor: signal })]
+                ? [el('div', { width: size / 5, height: size / 5, marginLeft: size / 13, marginBottom: size / 7.5, borderRadius: size / 10, backgroundColor: signal })]
                 : []),
             ]),
           ),

@@ -1,20 +1,15 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { hankenGrotesk } from './fonts';
-import { BODY, HEIGHT, WIDTH, type MarkColours } from './mark';
-
-/** The mark's colours on a dark background. */
-export const ON_DARK: MarkColours = { ink: '#ff5a33' };
-
-/** The mark's colours on a light background. */
-export const ON_LIGHT: MarkColours = { ink: '#ff4a1f' };
+import { DOT, HEIGHT, RING, VIEWBOX, WIDTH, type MarkColours } from './mark';
+export { ON_DARK, ON_LIGHT } from './mark';
 
 /** Returns the mark alone as an SVG document in fixed colours. */
 export function markSvg(colours: MarkColours): string {
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH * 4}" height="${HEIGHT * 4}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}" width="${WIDTH * 4}" height="${HEIGHT * 4}">` +
     `<title>barevoid</title>` +
-    `<path fill="${colours.ink}" fill-rule="evenodd" d="${BODY}"/></svg>`
+    `<path fill="${colours.ink}" d="${RING}"/><circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${colours.dot}"/></svg>`
   );
 }
 
@@ -30,7 +25,7 @@ export async function logoSvg(colours: MarkColours): Promise<string> {
     {
       type: 'div',
       props: {
-        style: { display: 'flex', alignItems: 'center', gap: 22, fontFamily: 'Hanken Grotesk', color: colours.ink === ON_LIGHT.ink ? '#0b0b0c' : '#f3f3f0' },
+        style: { display: 'flex', alignItems: 'center', gap: 22, fontFamily: 'Hanken Grotesk', color: colours.ink },
         children: [
           { type: 'img', props: { src: mark, width: (markHeight * WIDTH) / HEIGHT, height: markHeight, style: {} } },
           // Sized so the x-height sits with the mark, as in the site header.

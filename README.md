@@ -78,7 +78,7 @@ barevoid is the maker; its products each have a site and an identity of their
 own. barevoid.com is about barevoid itself, and lists products as an index that
 links out.
 
-**Mark.** A lowercase b with a rectangular counter and detached pixel. The header, favicon, 404,
+**Mark.** Breach is an open ring with a Signal orange dot just beyond the gap. The header, favicon, 404,
 social cards and downloads use the geometry in [mark.ts](src/lib/mark.ts).
 
 **Colour.** Signal orange and off-white on near-black. The palette
@@ -86,7 +86,7 @@ lives in [tokens.css](src/styles/tokens.css). The terminal keeps zelk’s own
 dark background and Ion accent.
 
 **Hero.** The [construction drawing](src/components/Blueprint.astro) projects
-the same SVG paths used by the header mark onto a sixteen-unit grid.
+the ring into three dimensions. Its flat view uses the same geometry as the header.
 
 **Type.** [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) for
 everything read; the wordmark is Hanken Grotesk 700, always lowercase:

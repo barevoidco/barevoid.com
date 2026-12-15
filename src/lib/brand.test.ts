@@ -12,6 +12,7 @@ describe('markSvg', () => {
   it('draws the mark in the colours given', () => {
     const svg = markSvg(ON_LIGHT);
     expect(svg).toContain(`fill="${ON_LIGHT.ink}"`);
+    expect(svg).toContain(`fill="${ON_LIGHT.dot}"`);
   });
 });
 

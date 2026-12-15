@@ -1,5 +1,5 @@
 ---
-import { BODY, HEIGHT, WIDTH } from '../lib/mark';
+import { DOT, HEIGHT, RING, VIEWBOX, WIDTH } from '../lib/mark';
 
 interface Props {
   /** Rendered height in CSS pixels; the width follows the mark's proportions. */
@@ -13,12 +13,13 @@ const { size, label = '' } = Astro.props;
 
 <svg
   class="mark"
-  viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+  viewBox={VIEWBOX}
   height={size}
   width={(size * WIDTH) / HEIGHT}
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
 >
-  <path fill="var(--signal)" fill-rule="evenodd" d={BODY} />
+  <path fill="var(--text)" d={RING} />
+  <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} fill="var(--signal)" />
 </svg>

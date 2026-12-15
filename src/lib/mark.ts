@@ -1,30 +1,38 @@
-/** A lowercase b on a sixteen-unit grid, with a detached pixel above the bowl. */
-export const WIDTH = 100;
-export const HEIGHT = 100;
-export const BOWL = [
-  'M0 0H25V25H75L100 50V75L75 100H0Z',
-  'M25 50H75V75H25Z',
-].join(' ');
-export const PIXEL = 'M81.25 0H100V18.75H81.25Z';
-export const BODY = BOWL + ' ' + PIXEL;
+/** Breach is centred on the origin, with a 60° opening towards the dot. */
+export const WIDTH = 54;
+export const HEIGHT = WIDTH;
+export const VIEWBOX = '-27 -27 54 54';
+export const DOT = { cx: 20.5, cy: -20.5, r: 5 } as const;
+export const START = -15;
+export const END = 285;
+export const OUTER = 25.5;
+export const INNER = 18.5;
 
-/** The colours of the mark on one kind of background. */
-export interface MarkColours {
-  readonly ink: string;
+export function point(radius: number, degrees: number): string {
+  const angle = degrees * Math.PI / 180;
+  return [Math.cos(angle), Math.sin(angle)].map(n => (radius * n).toFixed(4)).join(' ');
 }
 
-/**
- * Returns the mark as a standalone SVG document that switches colours with
- * the viewer's colour scheme, for places page CSS can't reach, such as a
- * favicon.
- */
+export function arc(radius: number): string {
+  return `M${point(radius, START)}A${radius} ${radius} 0 1 1 ${point(radius, END)}`;
+}
+
+export const RING = arc(OUTER) + `L${point(INNER, END)}A${INNER} ${INNER} 0 1 0 ${point(INNER, START)}Z`;
+
+export interface MarkColours {
+  readonly ink: string;
+  readonly dot: string;
+}
+
+export const ON_DARK: MarkColours = { ink: '#f3f3f0', dot: '#ff5a33' };
+export const ON_LIGHT: MarkColours = { ink: '#0b0b0c', dot: '#ff4a1f' };
+
 export function standalone(title: string, light: MarkColours, dark: MarkColours): string {
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEWBOX}">` +
     `<title>${title}</title>` +
-    `<style>.b{fill:${light.ink}}` +
-    `@media (prefers-color-scheme:dark){.b{fill:${dark.ink}}}</style>` +
-    `<path class="b" fill-rule="evenodd" d="${BODY}"/>` +
-    `</svg>`
+    `<style>path{fill:${light.ink}}circle{fill:${light.dot}}` +
+    `@media (prefers-color-scheme:dark){path{fill:${dark.ink}}circle{fill:${dark.dot}}}</style>` +
+    `<path d="${RING}"/><circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}"/></svg>`
   );
 }

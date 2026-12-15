@@ -28,7 +28,16 @@ import Arrow from './Arrow.astro';
   }
   .art { width: 96%; max-width: 32rem; justify-self: end; }
   h1 { font-size: clamp(5rem,9.2vw,8.5rem); letter-spacing: -.057em; font-weight: 650; line-height: .88; margin-left: -.045em; }
-  span { color: var(--signal); }
+  h1 span {
+    display: inline-block;
+    width: .13em;
+    height: .13em;
+    margin-left: .035em;
+    border-radius: 50%;
+    background: var(--signal);
+    color: transparent;
+    overflow: hidden;
+  }
   p { margin-top: 1.9rem; font-size: clamp(1.1rem,1.5vw,1.4rem); max-width: 22em; letter-spacing: -.018em; line-height: 1.45; color: var(--muted); }
   .ctas { display: flex; gap: .9rem; margin-top: 2rem; }
   .button { font-size: 1rem; gap: .7rem; min-height: 3.15rem; }
