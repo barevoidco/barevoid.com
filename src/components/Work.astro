@@ -1,21 +1,19 @@
 ---
 import ProductMark from './ProductMark.astro';
+import Arrow from './Arrow.astro';
 import Terminal from './Terminal.astro';
 import { products } from '../data/products';
 ---
 
 <section id="work" class="work" aria-labelledby="work-title">
-  <div class="intro">
-    <h2 id="work-title">Work</h2>
-    <p>What barevoid makes. Each product has a home of its own; this is the index.</p>
-  </div>
+  <h2 id="work-title" class="section-label"><span aria-hidden="true">01 /</span> Our work</h2>
   <ol class="index">
     {
       products.map((p) => (
         <li class="row" id={p.name}>
           <div class="about">
             <div class="name">
-              <ProductMark product={p} size={30} />
+              <span class="product"><ProductMark product={p} size={26} /></span>
               <h3>{p.href ? <a href={p.href}>{p.name}</a> : p.name}</h3>
               <span class="status">{p.status}</span>
             </div>
@@ -27,7 +25,7 @@ import { products } from '../data/products';
             </ul>
             {p.href ? (
               <a class="more" href={p.href}>
-                Visit the {p.name} site
+                Explore {p.name} <Arrow />
               </a>
             ) : (
               <p class="more">{p.pending}</p>
@@ -41,61 +39,44 @@ import { products } from '../data/products';
         </li>
       ))
     }
-    <li class="row next">
-      <div class="about">
-        <h3>More in the works</h3>
-        <p class="summary">
-          The next barevoid tool is on the bench. Follow <a href="https://github.com/barevoidco">barevoidco</a> on
-          GitHub to see it first.
-        </p>
-      </div>
-    </li>
   </ol>
+  <p class="next">
+    More tools are in the works.
+    <a href="https://github.com/barevoidco">Follow barevoid on GitHub <Arrow /></a>
+  </p>
 </section>
 
 <style>
   .work {
-    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+    padding: clamp(2.5rem, 3.5vw, 4rem) var(--gutter);
     border-top: 1px solid var(--line);
   }
 
-  .intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-    margin-bottom: 2.5rem;
-  }
+  h2 { margin-bottom: 2rem; }
 
-  h2 {
-    font-size: var(--step-2);
-  }
-
-  .intro p {
-    color: var(--muted);
-    max-width: 28rem;
-  }
+  a.more { display: inline-flex; align-items: center; gap: .5rem; color: var(--signal); text-decoration: none; font-weight: 600; font-size: .98rem; }
+  a.more:hover { text-decoration: underline; }
+  .product { display: grid; place-items: center; background: var(--panel-raised); padding: .7rem; border-radius: .4rem; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--signal); }
+  .forms li { border-radius: .35rem; }
 
   .index {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--line);
   }
 
   .row {
     display: grid;
     gap: 2.5rem;
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--line);
   }
 
   .about {
     display: grid;
     align-content: start;
     justify-items: start;
-    gap: 1rem;
+    gap: 1.3rem;
   }
 
   .name {
@@ -105,7 +86,7 @@ import { products } from '../data/products';
   }
 
   h3 {
-    font-size: 2rem;
+    font-size: 2.35rem;
   }
 
   .name .status {
@@ -115,12 +96,8 @@ import { products } from '../data/products';
 
   .summary {
     color: var(--muted);
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     max-width: 30rem;
-  }
-
-  .summary a {
-    color: var(--text);
   }
 
   .forms {
@@ -145,18 +122,29 @@ import { products } from '../data/products';
     color: var(--dim);
   }
 
-  a.more {
-    color: var(--text);
-    font-weight: 600;
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .6rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--line-strong);
+    color: var(--muted);
   }
+
+  .next a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .next a:hover { color: var(--signal); }
 
   .teaser {
     min-width: 0;
-  }
-
-  .next h3 {
-    font-size: 1.4rem;
-    color: var(--muted);
   }
 
   @media (min-width: 60rem) {

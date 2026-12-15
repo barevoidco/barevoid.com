@@ -1,5 +1,5 @@
 ---
-import { BODY, DOT, HEIGHT, WIDTH } from '../lib/mark';
+import { BODY, HEIGHT, WIDTH } from '../lib/mark';
 
 interface Props {
   /** Rendered height in CSS pixels; the width follows the mark's proportions. */
@@ -20,6 +20,5 @@ const { size, label = '' } = Astro.props;
   aria-label={label || undefined}
   aria-hidden={label ? undefined : 'true'}
 >
-  <path fill="currentColor" fill-rule="evenodd" d={BODY} />
-  <circle cx={DOT.cx} cy={DOT.cy} r={DOT.r} fill="var(--signal, #ff5a33)" />
+  <path fill="var(--signal)" fill-rule="evenodd" d={BODY} />
 </svg>

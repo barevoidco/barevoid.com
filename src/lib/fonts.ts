@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 export interface SatoriFont {
   name: string;
   data: Buffer;
-  weight: 400 | 600;
+  weight: 400 | 600 | 700;
   style: 'normal';
 }
 
@@ -18,7 +18,7 @@ let loaded: Promise<SatoriFont[]> | undefined;
  */
 export function hankenGrotesk(): Promise<SatoriFont[]> {
   loaded ??= Promise.all(
-    ([400, 600] as const).map(async (weight) => ({
+    ([400, 600, 700] as const).map(async (weight) => ({
       name: 'Hanken Grotesk',
       data: await readFile(require.resolve(`@fontsource/hanken-grotesk/files/hanken-grotesk-latin-${weight}-normal.woff`)),
       weight,

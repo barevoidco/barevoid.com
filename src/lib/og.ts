@@ -1,7 +1,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { hankenGrotesk } from './fonts';
-import { BODY, COUNTER, DOT, HEIGHT, WIDTH } from './mark';
+import { BODY, HEIGHT, WIDTH } from './mark';
 
 /** Size of a social preview image, the one Open Graph and X both expect. */
 export const OG_WIDTH = 1200;
@@ -15,7 +15,7 @@ export interface OgCard {
 
 const ground = '#0b0b0c';
 const text = '#f3f3f0';
-const muted = '#a3a39d';
+const muted = '#A3A39D';
 const signal = '#ff5a33';
 
 interface Node {
@@ -32,22 +32,13 @@ function el(type: string, style: Record<string, string | number>, children?: Chi
 function markUri(): string {
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}">` +
-    `<path fill="${text}" fill-rule="evenodd" d="${BODY}"/>` +
-    `<circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${signal}"/></svg>`;
+    `<path fill="${signal}" fill-rule="evenodd" d="${BODY}"/></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
-// The hero's void: two hairline circles, inner to outer as the mark's dot is
-// to its counter, running off the right edge as on the site.
+// A construction drawing of the mark on the right edge of each card.
 function voidUri(): string {
-  const outer = 300;
-  const inner = (outer * DOT.r) / COUNTER.r;
-  const cx = OG_WIDTH - 140;
-  const cy = OG_HEIGHT / 2;
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" fill="none">` +
-    `<circle cx="${cx}" cy="${cy}" r="${outer}" stroke="${text}" stroke-opacity="0.12" stroke-width="1.5"/>` +
-    `<circle cx="${cx}" cy="${cy}" r="${inner}" stroke="${text}" stroke-opacity="0.08" stroke-width="1.5"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}"><path transform="matrix(3 1.18 0 3.3 926 72)" d="${BODY}" fill="none" stroke="${signal}" stroke-width="0.8"/></svg>`;
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
@@ -93,9 +84,9 @@ function card({ kicker, lines }: OgCard): Node {
           lines.map((line, i) =>
             el('div', { display: 'flex', alignItems: 'flex-end' }, [
               line,
-              // The full stop is the mark's dot, as in the site's headline.
+              // Echo the detached pixel in the headline punctuation.
               ...(i === lines.length - 1
-                ? [el('div', { width: size / 5, height: size / 5, marginLeft: size / 13, marginBottom: size / 7.5, borderRadius: size / 10, backgroundColor: signal })]
+                ? [el('div', { width: size / 5, height: size / 5, marginLeft: size / 13, marginBottom: size / 7.5, backgroundColor: signal })]
                 : []),
             ]),
           ),

@@ -1,14 +1,13 @@
 <section id="contribute" class="contribute" aria-labelledby="contribute-title">
   <div class="text">
+    <p class="section-label"><span aria-hidden="true">04 /</span> Contribute</p>
     <h2 id="contribute-title">Build with us.</h2>
     <p>
-      barevoid is not a company. It's an open-source community, started by one person, and we're looking
-      for contributors: curious, enthusiastic people who want to build things from first principles, whether
-      you're early in your career or not.
+      barevoid started with one person. Today we welcome contributors at every experience level.
+      You can report a bug, pick up an issue, or share an idea for a tool.
     </p>
     <p>
-      This is open-source work, not a paid role. Pick up an issue, send a fix or an idea, or tell us what
-      you've made and what you'd like to work on.
+      Contributions are voluntary and unpaid. If you’re unsure where to start, tell us what you’d like to work on.
     </p>
   </div>
   <div class="ctas">
@@ -22,7 +21,8 @@
     display: grid;
     gap: 2rem;
     align-items: end;
-    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+    padding: clamp(3rem, 5vw, 5rem) var(--gutter);
+    background: var(--panel);
     border-top: 1px solid var(--line);
   }
 
@@ -35,7 +35,7 @@
     font-size: var(--step-2);
   }
 
-  p {
+  p:not(.section-label) {
     max-width: 36rem;
     color: var(--muted);
     font-size: 1.1rem;

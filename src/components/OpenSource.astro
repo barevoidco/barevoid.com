@@ -1,91 +1,80 @@
-<section id="open-source" class="closing" aria-label="Open source and following along">
-  <div class="half">
-    <h2>Built in the open.</h2>
-    <p>
-      Everything barevoid ships is MIT licensed, from the libraries to this website. Read the code, file an
-      issue, or send a fix.
-    </p>
-    <ul class="links">
-      <li><a href="https://github.com/barevoidco"><span>GitHub</span><code>barevoidco</code></a></li>
-      <li><a href="https://www.npmjs.com/org/barevoid"><span>npm</span><code>@barevoid</code></a></li>
-    </ul>
+---
+import Arrow from './Arrow.astro';
+const links = [
+  { label: 'GitHub', detail: 'barevoidco', href: 'https://github.com/barevoidco' },
+  { label: 'npm', detail: '@barevoid', href: 'https://www.npmjs.com/org/barevoid' },
+  { label: 'PyPI', detail: 'barevoid', href: 'https://pypi.org/org/barevoid/' },
+  { label: 'RSS feed', detail: 'Subscribe', href: '/rss.xml' },
+];
+---
+
+<section id="open-source" aria-labelledby="follow-title">
+  <div>
+    <h2 id="follow-title" class="section-label"><span aria-hidden="true">05 /</span> Follow along</h2>
+    <p class="title">Built in the open.</p>
+    <p>Everything we ship is MIT licensed. Browse the code and packages, or subscribe to our writing for notes on how we build.</p>
   </div>
-  <div class="half">
-    <h2>Follow along.</h2>
-    <p>New tools, releases and notes on how they're built, as they happen.</p>
-    <ul class="links">
-      <li><a href="/writing/"><span>Writing</span><code>/writing</code></a></li>
-      <li><a href="/rss.xml"><span>RSS feed</span><code>/rss.xml</code></a></li>
-    </ul>
-  </div>
+  <ul>
+    {links.map(({ label, detail, href }) => (
+      <li>
+        <a href={href}>
+          {label}
+          <span>{detail}</span>
+          <Arrow direction={href.startsWith('/') ? 'right' : 'external'} />
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <style>
-  .closing {
+  section {
     display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(3rem, 5vw, 5rem) var(--gutter);
     border-top: 1px solid var(--line);
   }
 
-  .half {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: 1.1rem;
-    padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter);
-  }
-
-  .half + .half {
-    border-top: 1px solid var(--line);
-  }
-
-  h2 {
+  .title {
+    margin: 1.25rem 0 1rem;
     font-size: var(--step-2);
+    letter-spacing: -.055em;
+    line-height: 1.05;
+    font-weight: 650;
   }
 
-  p {
+  p:last-child {
+    max-width: 27rem;
     color: var(--muted);
-    max-width: 30rem;
   }
 
-  .links {
-    display: grid;
-    gap: 0;
-    width: 100%;
-    max-width: 24rem;
-    margin: 0.5rem 0 0;
+  ul {
     padding: 0;
+    margin: 0;
     list-style: none;
-  }
-
-  .links a {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-  }
-
-  .links li:first-child a {
     border-top: 1px solid var(--line);
   }
 
-  .links code {
-    font-size: 0.85rem;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 0;
+    font-weight: 550;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  li span {
+    margin-left: auto;
     color: var(--muted);
+    font: .82rem var(--mono);
   }
 
-  .links a:hover code {
-    color: var(--text);
-  }
+  a:hover, a:hover span { color: var(--signal); }
 
-  @media (min-width: 52rem) {
-    .closing {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .half + .half {
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
+  @media (min-width: 48rem) {
+    section { grid-template-columns: 1fr 1fr; gap: 4rem; }
   }
 </style>

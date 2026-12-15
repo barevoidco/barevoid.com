@@ -2,11 +2,11 @@
 const principles = [
   {
     title: 'First principles',
-    text: 'Start from the problem, not from how it\u2019s usually solved.',
+    text: 'Describe the problem before choosing a familiar solution.',
   },
   {
     title: 'Question conventions',
-    text: 'If something is there only because it always has been, it has to earn its place again.',
+    text: 'Ask what a convention buys us and what we could simplify by dropping it.',
   },
   {
     title: 'Nothing unnecessary',
@@ -14,11 +14,11 @@ const principles = [
   },
   {
     title: 'Build with purpose',
-    text: 'Each tool does one job and does it completely, rather than many jobs halfway.',
+    text: 'Start with a library you can embed. Build the command-line tool on the same API.',
   },
   {
     title: 'Fix the cause',
-    text: 'When something breaks, we find out why and fix that, rather than retry, wait or work around it.',
+    text: 'When something breaks, reproduce it, trace the failure and fix it at the source.',
   },
   {
     title: 'Open source',
@@ -29,8 +29,8 @@ const principles = [
 
 <section id="approach" class="approach" aria-labelledby="approach-title">
   <div class="intro">
-    <h2 id="approach-title">Approach</h2>
-    <p>How barevoid builds, whatever it builds.</p>
+    <h2 id="approach-title" class="section-label"><span aria-hidden="true">02 /</span> Approach</h2>
+    <p>Start with nothing. Build what matters.</p>
   </div>
   <div class="grid">
     {
@@ -46,43 +46,36 @@ const principles = [
 
 <style>
   .approach {
-    padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+    padding: clamp(3rem, 5vw, 5rem) var(--gutter);
     border-top: 1px solid var(--line);
   }
 
   .intro {
     display: grid;
-    gap: 0.75rem;
+    gap: 2rem;
     margin-bottom: 2.5rem;
   }
 
-  h2 {
-    font-size: var(--step-2);
-  }
-
   .intro p {
-    max-width: 38rem;
-    color: var(--muted);
+    max-width: 16em;
+    font-size: var(--step-2);
+    font-weight: 600;
+    letter-spacing: -.05em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
-  /*
-   * Hairlines draw the grid, and the cells stay transparent so the page's
-   * grain runs through them. Each cell draws its right and bottom edge and
-   * the grid its top and left, which holds for any number of columns.
-   */
   .grid {
     display: grid;
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
+    gap: 2rem 3rem;
   }
 
   .cell {
     display: grid;
     align-content: start;
-    gap: 0.6rem;
-    padding: 1.75rem;
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    gap: .75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
   }
 
   h3 {

@@ -12,7 +12,6 @@ describe('markSvg', () => {
   it('draws the mark in the colours given', () => {
     const svg = markSvg(ON_LIGHT);
     expect(svg).toContain(`fill="${ON_LIGHT.ink}"`);
-    expect(svg).toContain(`fill="${ON_LIGHT.dot}"`);
   });
 });
 
@@ -31,6 +30,6 @@ describe('toPng', () => {
     const png = toPng(markSvg(ON_DARK), 360);
     const view = new DataView(png.buffer);
     expect(view.getUint32(16)).toBe(360);
-    expect(view.getUint32(20)).toBe(500);
+    expect(view.getUint32(20)).toBe(360);
   });
 });

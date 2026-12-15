@@ -2,7 +2,7 @@
 import { products } from '../data/products';
 
 const zelk = products.find((p) => p.name === 'zelk');
-if (!zelk) throw new Error('the hero shows zelk, but no product is named zelk');
+if (!zelk) throw new Error('the demo shows zelk, but no product is named zelk');
 const goImport = `${zelk.module}/core`;
 const goCode = `import zelk "${goImport}"
 
@@ -101,6 +101,8 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
 
 <style>
   .terminal {
+    border-radius: 7px;
+    overflow: hidden;
     position: relative;
     background: var(--panel);
     border: 1px solid var(--line-strong);
@@ -148,6 +150,16 @@ fmt.<span class="fn">Println</span>(res.Outcome, res.Text)
     line-height: 1.75;
     tab-size: 4;
     color: var(--text);
+  }
+
+  @media (max-width: 38rem) {
+    pre {
+      font-size: .75rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 1rem;
+    }
+    button { padding: .7rem .75rem; }
   }
 
   .line {

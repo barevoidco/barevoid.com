@@ -1,21 +1,20 @@
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { hankenGrotesk } from './fonts';
-import { BODY, DOT, HEIGHT, WIDTH, type MarkColours } from './mark';
+import { BODY, HEIGHT, WIDTH, type MarkColours } from './mark';
 
-/** The mark's colours on a dark background, as the site uses them. */
-export const ON_DARK: MarkColours = { ink: '#f3f3f0', dot: '#ff5a33' };
+/** The mark's colours on a dark background. */
+export const ON_DARK: MarkColours = { ink: '#ff5a33' };
 
-/** The mark's colours on a light background; the dot is a shade deeper to hold its contrast. */
-export const ON_LIGHT: MarkColours = { ink: '#0b0b0c', dot: '#ff4a1f' };
+/** The mark's colours on a light background. */
+export const ON_LIGHT: MarkColours = { ink: '#ff4a1f' };
 
 /** Returns the mark alone as an SVG document in fixed colours. */
 export function markSvg(colours: MarkColours): string {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH * 4}" height="${HEIGHT * 4}">` +
     `<title>barevoid</title>` +
-    `<path fill="${colours.ink}" fill-rule="evenodd" d="${BODY}"/>` +
-    `<circle cx="${DOT.cx}" cy="${DOT.cy}" r="${DOT.r}" fill="${colours.dot}"/></svg>`
+    `<path fill="${colours.ink}" fill-rule="evenodd" d="${BODY}"/></svg>`
   );
 }
 
@@ -31,11 +30,11 @@ export async function logoSvg(colours: MarkColours): Promise<string> {
     {
       type: 'div',
       props: {
-        style: { display: 'flex', alignItems: 'center', gap: 26, fontFamily: 'Hanken Grotesk', color: colours.ink },
+        style: { display: 'flex', alignItems: 'center', gap: 22, fontFamily: 'Hanken Grotesk', color: colours.ink === ON_LIGHT.ink ? '#0b0b0c' : '#f3f3f0' },
         children: [
           { type: 'img', props: { src: mark, width: (markHeight * WIDTH) / HEIGHT, height: markHeight, style: {} } },
-          // Sized so the x-height sits with the bowl, as in the site header.
-          { type: 'div', props: { style: { fontSize: 112, fontWeight: 600, letterSpacing: -4, lineHeight: 1 }, children: 'barevoid' } },
+          // Sized so the x-height sits with the mark, as in the site header.
+          { type: 'div', props: { style: { fontSize: 88, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }, children: 'barevoid' } },
         ],
       },
     } as Parameters<typeof satori>[0],

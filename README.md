@@ -78,37 +78,18 @@ barevoid is the maker; its products each have a site and an identity of their
 own. barevoid.com is about barevoid itself, and lists products as an index that
 links out.
 
-**Mark.** A lowercase b whose bowl holds the void, a round counter, with one
-dot at its centre. The dot is the only colour in the brand. The geometry is a
-few constants in [`src/lib/mark.ts`](src/lib/mark.ts), with tests that keep
-the dot centred and the bowl wall even; the header mark, the 404 page,
-the favicon and the hero's void are all drawn from it. The dot also stands alone as the full stop
-of the hero's "The rest is void." Never redraw the mark by hand.
+**Mark.** A lowercase b with a rectangular counter and detached pixel. The header, favicon, 404,
+social cards and downloads use the geometry in [mark.ts](src/lib/mark.ts).
 
-**Colour.** Dark only.
+**Colour.** Signal orange and off-white on near-black. The palette
+lives in [tokens.css](src/styles/tokens.css). The terminal keeps zelk’s own
+dark background and Ion accent.
 
-| Name   | Hex       | Use                                              |
-| ------ | --------- | ------------------------------------------------ |
-| Ground | `#0B0B0C` | page background                                  |
-| Panel  | `#111113` | the zelk teaser                                  |
-| Line   | `#222226` | hairlines between sections and cells             |
-| Text   | `#F3F3F0` | text, the mark, primary buttons                  |
-| Muted  | `#A3A39D` | secondary text                                   |
-| Signal | `#FF5A33` | the dot and the headline's full stop; status, focus and the email underline |
-
-Signal is the one colour: it marks what is live, focused or the next step,
-never decoration. Products keep their own colours on the page (zelk's mark and
-teaser use zelk's Bone and Ion) and barevoid never borrows them. The tokens
-live in [`src/styles/tokens.css`](src/styles/tokens.css).
-
-**Background.** Only the hero has one: the void, two hairline circles in
-the mark's proportion (the inner is to the outer as the dot is to the
-counter), running off the right edge. It scrolls away with the hero, and
-every section after it stays bare: the rest is void. The preview images
-carry the same circles.
+**Hero.** The [construction drawing](src/components/Blueprint.astro) projects
+the same SVG paths used by the header mark onto a sixteen-unit grid.
 
 **Type.** [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) for
-everything read; the wordmark is Hanken Grotesk 600, always lowercase:
+everything read; the wordmark is Hanken Grotesk 700, always lowercase:
 `barevoid`. [JetBrains Mono](https://www.jetbrains.com/lp/mono/) for code and
 small technical labels, with ligatures off.
 
